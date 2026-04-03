@@ -1,0 +1,37 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --beige-100: #f8f5ef;
+  --beige-200: #f0e6d6;
+  --beige-300: #e2d4bb;
+  --green-800: #1f4f3f;
+  --green-900: #143228;
+  --sand-shadow: 0 24px 50px rgba(51, 42, 31, 0.12);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
