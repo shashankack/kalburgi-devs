@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Box, useTheme, useMediaQuery } from "@mui/material";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,66 +8,155 @@ gsap.registerPlugin(ScrollTrigger);
 const Hero = () => {
   const heroRef = useRef(null);
   const videoRef = useRef(null);
+  const shadeRef = useRef(null);
+  const scrollLineRef = useRef(null);
   const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
+  const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const [isMobile, setIsMobile] = useState(null);
+  const [mediaReady, setMediaReady] = useState(false);
 
   useEffect(() => {
-    if (!heroRef.current || !videoRef.current) return;
+    const media = window.matchMedia(`(max-width:${theme.breakpoints.values.sm}px)`);
+    const sync = () => {
+      setIsMobile(media.matches);
+      setMediaReady(false);
+    };
+
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, [theme.breakpoints.values.sm]);
+
+  useEffect(() => {
+    if (!heroRef.current || !videoRef.current || !mediaReady || reduceMotion) {
+      return undefined;
+    }
 
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        videoRef.current,
-        {
-          scale: isMobile ? 1.1 : 1.15,
-          yPercent: -5,
-        },
-        {
-          scale: isMobile ? 1.03 : 1.08,
-          yPercent: isMobile ? 4 : 10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1,
+      const timeline = gsap.timeline({
+        defaults: { ease: "power3.out" },
+      });
+
+      timeline
+        .fromTo(
+          videoRef.current,
+          {
+            autoAlpha: 0,
+            scale: isMobile ? 1.04 : 1.06,
           },
-        },
-      );
+          {
+            autoAlpha: 1,
+            scale: 1,
+            duration: 0.9,
+          },
+          0,
+        )
+        .fromTo(
+          shadeRef.current,
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.7 },
+          0.05,
+        )
+        .fromTo(
+          scrollLineRef.current,
+          { scaleY: 0, autoAlpha: 0 },
+          {
+            scaleY: 1,
+            autoAlpha: 1,
+            duration: 0.55,
+            transformOrigin: "top center",
+          },
+          0.35,
+        );
     }, heroRef);
 
     return () => ctx.revert();
-  }, [isMobile]);
+  }, [isMobile, mediaReady, reduceMotion]);
+
+  const videoSrc =
+    isMobile === null
+      ? null
+      : isMobile
+        ? "/videos/mobile-intro.mp4"
+        : "/videos/desktop-intro.mp4";
 
   return (
     <Box
       ref={heroRef}
       component="section"
+      id="top"
+      data-scroll-section
       sx={{
-        height: "100vh",
+        height: { xs: "100svh", md: "100vh" },
         width: "100%",
         position: "relative",
         overflow: "hidden",
+        bgcolor: "#102e25",
       }}
     >
+      {videoSrc && (
+        <Box
+          ref={videoRef}
+          component="video"
+          key={videoSrc}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          src={videoSrc}
+          onLoadedData={() => setMediaReady(true)}
+          onCanPlay={() => setMediaReady(true)}
+          sx={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transformOrigin: "center center",
+            opacity: mediaReady || reduceMotion ? undefined : 0,
+            visibility: mediaReady || reduceMotion ? "visible" : "hidden",
+          }}
+        />
+      )}
       <Box
-        ref={videoRef}
-        component="video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        src={
-          isMobile ? "/videos/mobile-intro.mp4" : "/videos/desktop-intro.mp4"
-        }
+        ref={shadeRef}
         sx={{
           position: "absolute",
           inset: 0,
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          transformOrigin: "center center",
+          background:
+            "linear-gradient(180deg, rgba(9,29,23,0.08) 35%, rgba(9,29,23,0.72) 100%)",
+          pointerEvents: "none",
+          opacity: mediaReady || reduceMotion ? 1 : 0,
         }}
       />
+      <Box
+        sx={{
+          position: "absolute",
+          left: "50%",
+          bottom: {
+            xs: "calc(28px + env(safe-area-inset-bottom, 0px))",
+            md: 40,
+          },
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: 1,
+          transform: "translateX(-50%)",
+          color: "#fff",
+        }}
+      >
+        <Box
+          ref={scrollLineRef}
+          sx={{
+            width: 1,
+            height: 54,
+            bgcolor: "rgba(255,255,255,0.72)",
+            transformOrigin: "top center",
+            opacity: mediaReady || reduceMotion ? undefined : 0,
+          }}
+        />
+      </Box>
     </Box>
   );
 };

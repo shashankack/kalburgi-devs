@@ -23,7 +23,9 @@ const About = () => {
   useEffect(() => {
     if (!sectionRef.current) return;
 
-    const ctx = gsap.context(() => {
+    const matchMedia = gsap.matchMedia();
+
+    matchMedia.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         [headingRef.current, copyRef.current, focusRef.current],
         { opacity: 0, y: 42 },
@@ -61,9 +63,10 @@ const About = () => {
           },
         );
       }
+
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => matchMedia.revert();
   }, []);
 
   return (
@@ -71,23 +74,24 @@ const About = () => {
       component="section"
       id="about"
       ref={sectionRef}
+      data-scroll-section
       sx={{
-        minHeight: "100vh",
-        py: { xs: 8, md: 12 },
-        px: { xs: 2, sm: 3, md: 5, lg: 8 },
+        py: { xs: 6, md: 12 },
+        px: { xs: 1.5, sm: 3, md: 5, lg: 8 },
+        scrollMarginTop: { xs: 72, md: 88 },
         background:
           "radial-gradient(circle at 15% 12%, rgba(31,79,63,0.07) 0%, transparent 40%), radial-gradient(circle at 86% 86%, rgba(211,188,145,0.14) 0%, transparent 42%), linear-gradient(180deg, #f6f4ef 0%, #fdfaf5 100%)",
       }}
     >
       <Container maxWidth={false} disableGutters>
-        <Grid container spacing={{ xs: 3, md: 4 }} alignItems="stretch">
+        <Grid container spacing={{ xs: 2, md: 4 }} alignItems="stretch">
           <Grid size={{ xs: 12, md: 7 }}>
             <Paper
               elevation={0}
               sx={{
                 height: "100%",
-                p: { xs: 3, sm: 4, md: 6 },
-                borderRadius: { xs: 4, md: 5 },
+                p: { xs: 2.25, sm: 4, md: 6 },
+                borderRadius: { xs: 3, md: 5 },
                 border: "1px solid rgba(31,79,63,0.16)",
                 background:
                   "linear-gradient(150deg, rgba(255,255,255,0.95) 0%, rgba(247,242,233,0.95) 100%)",
@@ -110,7 +114,7 @@ const About = () => {
                     mt: 1.2,
                     mb: 2,
                     maxWidth: "18ch",
-                    fontSize: { xs: "2rem", sm: "2.35rem", md: "3rem" },
+                    fontSize: { xs: "1.8rem", sm: "2.35rem", md: "3rem" },
                     lineHeight: 1.15,
                   }}
                 >
@@ -118,7 +122,12 @@ const About = () => {
                 </Typography>
               </Box>
               <Stack ref={copyRef} spacing={1.8} sx={{ maxWidth: "72ch" }}>
-                <Typography sx={{ color: "text.secondary", lineHeight: 1.85 }}>
+                <Typography
+                  sx={{
+                    color: "text.secondary",
+                    lineHeight: 1.85,
+                  }}
+                >
                   Founder Arvind Kalburgi brings deep experience across
                   construction, land banking, and land development. With 25+
                   years in the industry, the team has delivered multiple
@@ -130,7 +139,13 @@ const About = () => {
                   infrastructure, and clear legal confidence for families and
                   investors.
                 </Typography>
-                <Typography sx={{ color: "text.secondary", lineHeight: 1.85 }}>
+                <Typography
+                  sx={{
+                    display: { xs: "none", sm: "block" },
+                    color: "text.secondary",
+                    lineHeight: 1.85,
+                  }}
+                >
                   Every project is planned with practical execution in mind:
                   access roads, site usability, layout clarity, and long-term
                   livability are all considered before the first plot is handed
@@ -143,7 +158,7 @@ const About = () => {
                 spacing={1.4}
                 sx={{
                   mt: 3,
-                  p: { xs: 2.2, md: 2.8 },
+                  p: { xs: 1.75, md: 2.8 },
                   borderRadius: 3,
                   border: "1px solid rgba(31,79,63,0.12)",
                   background: "rgba(31,79,63,0.03)",
@@ -181,16 +196,20 @@ const About = () => {
           </Grid>
 
           <Grid size={{ xs: 12, md: 5 }}>
-            <Grid ref={statsRef} container spacing={2.2}>
+            <Grid
+              ref={statsRef}
+              container
+              spacing={2.2}
+            >
               {stats.map((stat, index) => (
-                <Grid key={stat.label} size={{ xs: 12, sm: 6 }}>
+                <Grid key={stat.label} size={{ xs: 6, sm: 6 }}>
                   <Paper
                     elevation={0}
                     ref={(el) => {
                       statCardsRef.current[index] = el;
                     }}
                     sx={{
-                      p: { xs: 2.5, md: 3 },
+                      p: { xs: 1.75, md: 3 },
                       height: "100%",
                       borderRadius: 3,
                       border: "1px solid rgba(31,79,63,0.16)",
@@ -210,7 +229,7 @@ const About = () => {
                       sx={{
                         color: "primary.main",
                         lineHeight: 1,
-                        fontSize: { xs: "2rem", md: "2.2rem" },
+                        fontSize: { xs: "1.65rem", md: "2.2rem" },
                       }}
                     >
                       {stat.value}

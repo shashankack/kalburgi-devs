@@ -5,13 +5,17 @@ import {
   Chip,
   Container,
   Grid,
-  Paper,
   Stack,
   Typography,
 } from "@mui/material";
 import ArrowOutwardRoundedIcon from "@mui/icons-material/ArrowOutwardRounded";
+import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
+import FolderOpenOutlinedIcon from "@mui/icons-material/FolderOpenOutlined";
+import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { projectGridContent } from "../locales/en";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,56 +23,27 @@ const FeaturedProjects = () => {
   const sectionRef = useRef(null);
   const headingRef = useRef(null);
   const introRef = useRef(null);
-  const contentRef = useRef(null);
+  const libraryRef = useRef(null);
   const cardRefs = useRef([]);
-  const statsRef = useRef(null);
+  const calloutRef = useRef(null);
 
-  const cards = [
-    {
-      title: "E-Brochures",
-      description:
-        "Download concise brochures with project overview, positioning, and key selling points before moving to the internal page.",
-      note: "Fast first look",
-    },
-    {
-      title: "Layout Master Plans",
-      description:
-        "See layout master plans for the current projects in a simplified, visual format with the important planning details up front.",
-      note: "Planning clarity",
-    },
-    {
-      title: "Highlights & Amenities",
-      description:
-        "Compare highlights, amenities, and nearby advantages without reading long blocks of text.",
-      note: "Quick comparison",
-    },
-    {
-      title: "Internal Detail Page",
-      description:
-        "The full project page can carry the expanded specifications, documents, and deeper explanatory content.",
-      note: "Full details inside",
-    },
-  ];
-
-  const stats = [
-    { value: "2", label: "Active projects" },
-    { value: "100%", label: "Plot-focused" },
-    { value: "1", label: "Internal page for depth" },
-  ];
+  const projects = projectGridContent.projects;
 
   useEffect(() => {
-    if (!sectionRef.current) return;
+    if (!sectionRef.current) return undefined;
 
-    const ctx = gsap.context(() => {
+    const matchMedia = gsap.matchMedia();
+
+    matchMedia.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         [headingRef.current, introRef.current],
-        { opacity: 0, y: 34 },
+        { autoAlpha: 0, y: 34 },
         {
-          opacity: 1,
+          autoAlpha: 1,
           y: 0,
           duration: 0.8,
-          ease: "power3.out",
           stagger: 0.12,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 72%",
@@ -77,226 +52,379 @@ const FeaturedProjects = () => {
         },
       );
 
-      const cardsToAnimate = cardRefs.current.filter(Boolean);
-      if (cardsToAnimate.length) {
-        gsap.fromTo(
-          cardsToAnimate,
-          { opacity: 0, y: 28, scale: 0.98 },
-          {
-            opacity: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.7,
-            ease: "power3.out",
-            stagger: 0.12,
-            scrollTrigger: {
-              trigger: contentRef.current,
-              start: "top 78%",
-              once: true,
-            },
-          },
-        );
-      }
-
       gsap.fromTo(
-        statsRef.current,
-        { opacity: 0, y: 18 },
+        cardRefs.current.filter(Boolean),
+        { autoAlpha: 0, y: 36, scale: 0.97 },
         {
-          opacity: 1,
+          autoAlpha: 1,
           y: 0,
-          duration: 0.7,
-          ease: "power2.out",
+          scale: 1,
+          duration: 0.72,
+          stagger: 0.12,
+          ease: "power3.out",
           scrollTrigger: {
-            trigger: statsRef.current,
-            start: "top 82%",
+            trigger: libraryRef.current,
+            start: "top 78%",
             once: true,
           },
         },
       );
+
+      gsap.fromTo(
+        calloutRef.current,
+        { autoAlpha: 0, y: 24 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.7,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: calloutRef.current,
+            start: "top 84%",
+            once: true,
+          },
+        },
+      );
+
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => matchMedia.revert();
   }, []);
 
   return (
     <Box
       component="section"
+      id="documents"
       ref={sectionRef}
+      data-scroll-section
       sx={{
-        py: { xs: 8, md: 11 },
-        px: { xs: 2, sm: 3, md: 5, lg: 8 },
-        background:
-          "radial-gradient(circle at 14% 0%, rgba(31,79,63,0.08) 0%, transparent 35%), linear-gradient(180deg, #fdfaf4 0%, #f4ede0 100%)",
+        position: "relative",
+        overflow: "hidden",
+        py: { xs: 6, md: 12 },
+        px: { xs: 1.5, sm: 3, md: 5, lg: 8 },
+        scrollMarginTop: { xs: 72, md: 88 },
+        background: "linear-gradient(180deg, #f0e8db 0%, #f7f2e9 100%)",
       }}
     >
+      <Box
+        aria-hidden="true"
+        sx={{
+          position: "absolute",
+          top: "4%",
+          left: "8%",
+          width: { xs: 260, md: 620 },
+          aspectRatio: "1",
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, rgba(216,195,156,0.2), transparent 68%)",
+          pointerEvents: "none",
+        }}
+      />
+
       <Container maxWidth={false} disableGutters>
-        <Stack
+        <Box
           sx={{
-            p: { xs: 2.5, sm: 3, md: 4.5 },
-            borderRadius: { xs: 4, md: 6 },
-            border: "1px solid rgba(31,79,63,0.14)",
+            position: "relative",
+            overflow: "hidden",
+            p: { xs: 2, sm: 3.5, md: 5, lg: 6 },
+            borderRadius: { xs: 3, md: 7 },
+            color: "#f8f1e5",
             background:
-              "linear-gradient(145deg, rgba(255,252,246,0.95) 0%, rgba(240,230,213,0.84) 100%)",
-            boxShadow: "0 24px 60px rgba(31,79,63,0.08)",
+              "radial-gradient(circle at 100% 0%, rgba(216,195,156,0.18), transparent 34%), linear-gradient(145deg, #173a2f 0%, #102b23 100%)",
+            boxShadow: "0 32px 90px rgba(20,50,40,0.2)",
           }}
         >
-          <Grid container spacing={{ xs: 3, md: 4 }} alignItems="center">
+          <Box
+            aria-hidden="true"
+            sx={{
+              position: "absolute",
+              top: -140,
+              right: -90,
+              width: 390,
+              aspectRatio: "1",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: "41% 59% 45% 55%",
+              transform: "rotate(18deg)",
+              "&::before": {
+                content: '""',
+                position: "absolute",
+                inset: 40,
+                border: "1px solid rgba(255,255,255,0.08)",
+                borderRadius: "inherit",
+              },
+            }}
+          />
+
+          <Grid container spacing={{ xs: 2.5, md: 7 }} alignItems="end">
             <Grid size={{ xs: 12, md: 7 }} ref={headingRef}>
-              <Typography
-                variant="overline"
-                sx={{
-                  color: "primary.main",
-                  fontWeight: 800,
-                  letterSpacing: 1.25,
-                }}
-              >
-                Project Collateral
-              </Typography>
+              <Stack direction="row" spacing={1.4} alignItems="center">
+                <FolderOpenOutlinedIcon sx={{ color: "#d8c39c" }} />
+                <Typography
+                  variant="overline"
+                  sx={{ color: "#d8c39c", fontWeight: 800, letterSpacing: 1.6 }}
+                >
+                  Project library / 03
+                </Typography>
+              </Stack>
               <Typography
                 variant="h2"
                 sx={{
-                  mt: 0.8,
-                  fontSize: { xs: "2rem", sm: "2.35rem", md: "2.85rem" },
-                  maxWidth: "18ch",
-                  lineHeight: 1.12,
+                  mt: 1.5,
+                  maxWidth: "15ch",
+                  color: "#fffaf2",
+                  fontSize: {
+                    xs: "2rem",
+                    sm: "3rem",
+                    md: "clamp(3.2rem, 4.8vw, 5rem)",
+                  },
+                  lineHeight: 1,
+                  letterSpacing: "-0.035em",
                 }}
               >
-                Everything Buyers Need, Kept Clear and Compact
+                Every detail, ready when you are.
               </Typography>
             </Grid>
 
             <Grid size={{ xs: 12, md: 5 }} ref={introRef}>
-              <Stack spacing={1.2}>
-                <Typography sx={{ color: "text.secondary", lineHeight: 1.8 }}>
-                  This section stays short on purpose. The internal project page
-                  can hold the detailed brochures, deeper amenities, and
-                  expanded layouts.
-                </Typography>
-                <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                  <Chip label="Brochures" sx={{ fontWeight: 700 }} />
-                  <Chip label="Master Plans" sx={{ fontWeight: 700 }} />
-                  <Chip label="Highlights" sx={{ fontWeight: 700 }} />
-                  <Chip label="Amenities" sx={{ fontWeight: 700 }} />
-                </Stack>
+              <Typography
+                sx={{
+                  maxWidth: "52ch",
+                  color: "rgba(248,241,229,0.74)",
+                  fontSize: { xs: "1rem", md: "1.08rem" },
+                  lineHeight: 1.68,
+                }}
+              >
+                Review the essential project documents without searching
+                through multiple pages. Each development has its brochure and
+                master plan grouped in one clear workspace.
+              </Typography>
+              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap" sx={{ mt: 2 }}>
+                {["Brochures", "Master plans", "Direct access"].map((label) => (
+                  <Chip
+                    key={label}
+                    label={label}
+                    size="small"
+                    variant="outlined"
+                    sx={{
+                      color: "rgba(255,250,242,0.84)",
+                      borderColor: "rgba(255,255,255,0.2)",
+                    }}
+                  />
+                ))}
               </Stack>
             </Grid>
           </Grid>
 
-          <Box ref={contentRef} sx={{ mt: { xs: 3, md: 4 } }}>
-            <Grid container spacing={2.2}>
-              {cards.map((card, index) => (
-                <Grid key={card.title} size={{ xs: 12, sm: 6, md: 3 }}>
-                  <Paper
-                    ref={(el) => {
-                      cardRefs.current[index] = el;
-                    }}
-                    elevation={0}
-                    sx={{
-                      p: { xs: 2.1, md: 2.4 },
-                      borderRadius: 3,
-                      height: "100%",
-                      background:
-                        "linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(250,245,234,0.96) 100%)",
-                      border: "1px solid rgba(31,79,63,0.12)",
-                      transition:
-                        "transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease",
-                      "&:hover": {
-                        transform: "translateY(-6px)",
-                        boxShadow: "0 18px 32px rgba(31,79,63,0.10)",
-                        borderColor: "rgba(31,79,63,0.22)",
-                      },
-                    }}
-                  >
-                    <Typography
-                      sx={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        px: 1.2,
-                        py: 0.5,
-                        borderRadius: 999,
-                        bgcolor: "rgba(31,79,63,0.08)",
-                        color: "primary.main",
-                        fontSize: "0.72rem",
-                        fontWeight: 800,
-                        mb: 1.4,
-                      }}
-                    >
-                      {card.note}
-                    </Typography>
-                    <Typography
-                      variant="h5"
-                      sx={{ color: "primary.main", mb: 1 }}
-                    >
-                      {card.title}
-                    </Typography>
-                    <Typography
-                      sx={{ color: "text.secondary", lineHeight: 1.75 }}
-                    >
-                      {card.description}
-                    </Typography>
-                  </Paper>
-                </Grid>
-              ))}
-            </Grid>
-          </Box>
-
           <Grid
-            ref={statsRef}
+            ref={libraryRef}
             container
             spacing={2}
-            sx={{ mt: { xs: 3, md: 4 } }}
+            sx={{ mt: { xs: 3.5, md: 6 } }}
           >
-            {stats.map((stat) => (
-              <Grid key={stat.label} size={{ xs: 12, sm: 4 }}>
-                <Paper
-                  elevation={0}
+            {projects.map((project, index) => (
+              <Grid key={project.id} size={{ xs: 12, md: 6 }}>
+                <Box
+                  ref={(element) => {
+                    cardRefs.current[index] = element;
+                  }}
                   sx={{
-                    p: 2,
-                    borderRadius: 3,
-                    backgroundColor: "rgba(255,255,255,0.65)",
-                    border: "1px solid rgba(31,79,63,0.12)",
-                    textAlign: "center",
+                    position: "relative",
+                    display: "flex",
+                    flexDirection: "column",
+                    minHeight: { xs: "auto", md: 440 },
+                    height: "100%",
+                    p: { xs: 2, sm: 3, md: 3.5 },
+                    overflow: "hidden",
+                    borderRadius: { xs: 3, md: 4 },
+                    color: "text.primary",
+                    bgcolor: "#fffaf2",
+                    border: "1px solid rgba(255,255,255,0.16)",
+                    transition:
+                      "transform 350ms ease, box-shadow 350ms ease, border-color 350ms ease",
+                    "&:hover, &:focus-within": {
+                      transform: "translateY(-7px)",
+                      boxShadow: "0 26px 48px rgba(3,20,15,0.24)",
+                      borderColor: "rgba(216,195,156,0.72)",
+                    },
                   }}
                 >
-                  <Typography
-                    variant="h4"
-                    sx={{ color: "primary.main", lineHeight: 1 }}
+                  <Box
+                    aria-hidden="true"
+                    sx={{
+                      position: "absolute",
+                      top: 0,
+                      right: 0,
+                      width: 150,
+                      height: 150,
+                      backgroundColor: "#173a2f",
+                      backgroundImage: project.thumbnail
+                        ? `url(${project.thumbnail})`
+                        : "linear-gradient(135deg, #102e25 0%, #28634e 52%, #d9c394 100%)",
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      clipPath: "polygon(42% 0, 100% 0, 100% 100%, 0 100%)",
+                      opacity: 0.9,
+                    }}
+                  />
+
+                  <Stack
+                    direction="row"
+                    justifyContent="space-between"
+                    alignItems="center"
+                    sx={{ position: "relative" }}
                   >
-                    {stat.value}
-                  </Typography>
-                  <Typography
-                    sx={{ mt: 0.8, color: "text.secondary", fontWeight: 600 }}
-                  >
-                    {stat.label}
-                  </Typography>
-                </Paper>
+                    <Chip
+                      label={project.status}
+                      size="small"
+                      sx={{
+                        bgcolor: "rgba(31,79,63,0.08)",
+                        color: "primary.main",
+                        fontWeight: 800,
+                      }}
+                    />
+                    <Typography
+                      sx={{
+                        pr: 0.5,
+                        color: "#fffaf2",
+                        fontSize: "0.76rem",
+                        fontWeight: 800,
+                        letterSpacing: 1.2,
+                      }}
+                    >
+                      0{index + 1}
+                    </Typography>
+                  </Stack>
+
+                  <Box sx={{ position: "relative", mt: { xs: 3.5, md: 5 } }}>
+                    <Typography
+                      component="h3"
+                      sx={{
+                        color: "primary.main",
+                        fontFamily: '"Manrope", sans-serif',
+                        fontSize: { xs: "1.6rem", md: "2.15rem" },
+                        fontWeight: 600,
+                        lineHeight: 1.1,
+                      }}
+                    >
+                      {project.title}
+                    </Typography>
+                    <Stack direction="row" spacing={0.5} alignItems="center" sx={{ mt: 1 }}>
+                      <LocationOnOutlinedIcon
+                        sx={{ color: "text.secondary", fontSize: 17 }}
+                      />
+                      <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary", fontWeight: 700 }}
+                      >
+                        {project.region}
+                      </Typography>
+                    </Stack>
+                    <Typography
+                      sx={{
+                        mt: 2,
+                        maxWidth: "52ch",
+                        color: "text.secondary",
+                        lineHeight: 1.7,
+                      }}
+                    >
+                      {project.summary}
+                    </Typography>
+                  </Box>
+
+                  <Stack spacing={1} sx={{ mt: "auto", pt: { xs: 2.5, md: 3 } }}>
+                    <Button
+                      component="a"
+                      href={project.brochureUrl}
+                      download
+                      fullWidth
+                      variant="contained"
+                      startIcon={<DownloadRoundedIcon />}
+                      sx={{
+                        justifyContent: "space-between",
+                        borderRadius: 2.5,
+                        px: 2,
+                        py: 1.2,
+                        textTransform: "none",
+                        boxShadow: "none",
+                      }}
+                    >
+                      {project.brochureLabel}
+                    </Button>
+                    <Button
+                      component="a"
+                      href={project.masterPlanUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      fullWidth
+                      variant="outlined"
+                      startIcon={<DescriptionOutlinedIcon />}
+                      endIcon={<ArrowOutwardRoundedIcon />}
+                      sx={{
+                        justifyContent: "space-between",
+                        borderRadius: 2.5,
+                        px: 2,
+                        py: 1.15,
+                        borderColor: "rgba(31,79,63,0.22)",
+                        textTransform: "none",
+                      }}
+                    >
+                      {project.masterPlanLabel}
+                    </Button>
+                  </Stack>
+                </Box>
               </Grid>
             ))}
           </Grid>
 
-          <Button
-            variant="contained"
-            endIcon={<ArrowOutwardRoundedIcon />}
+          <Grid
+            ref={calloutRef}
+            container
+            spacing={2}
+            alignItems="center"
             sx={{
-              mt: 3,
-              alignSelf: "flex-start",
-              textTransform: "none",
-              borderRadius: 99,
-              bgcolor: "primary.main",
-              px: 3,
-              py: 1.05,
-              fontWeight: 700,
-              transition: "transform 0.25s ease, box-shadow 0.25s ease",
-              "&:hover": {
-                bgcolor: "primary.main",
-                transform: "translateY(-2px)",
-                boxShadow: "0 14px 24px rgba(31,79,63,0.24)",
-              },
+              mt: { xs: 3, md: 4 },
+              pt: { xs: 3, md: 4 },
+              borderTop: "1px solid rgba(255,255,255,0.14)",
             }}
           >
-            Explore Internal Project Page
-          </Button>
-        </Stack>
+            <Grid size={{ xs: 12, md: 8 }}>
+              <Typography
+                variant="h5"
+                sx={{ color: "#fffaf2", fontSize: { xs: "1.35rem", md: "1.65rem" } }}
+              >
+                Not sure which layout fits your plans?
+              </Typography>
+              <Typography
+                sx={{ mt: 0.7, color: "rgba(248,241,229,0.68)", lineHeight: 1.7 }}
+              >
+                Compare both developments in the interactive portfolio, then
+                speak with the team when you are ready for a site visit.
+              </Typography>
+            </Grid>
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Button
+                component="a"
+                href="#contact"
+                fullWidth
+                variant="contained"
+                endIcon={<ArrowOutwardRoundedIcon />}
+                sx={{
+                  bgcolor: "#d8c39c",
+                  color: "#173a2f",
+                  borderRadius: 99,
+                  px: 3,
+                  py: 1.3,
+                  fontWeight: 800,
+                  textTransform: "none",
+                  boxShadow: "none",
+                  "&:hover": { bgcolor: "#e6d5b4" },
+                }}
+              >
+                Request a callback
+              </Button>
+            </Grid>
+          </Grid>
+        </Box>
       </Container>
     </Box>
   );
