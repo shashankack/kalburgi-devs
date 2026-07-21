@@ -16,8 +16,14 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import NotFound from "./pages/NotFound";
 import ProjectDetail from "./pages/ProjectDetail";
+import AboutPage from "./pages/About";
+import PromoPopup from "./components/PromoPopup";
+import { optimizeMediaUrl } from "./utils/media";
 
 const INTRO_PLAYED_KEY = "kalburgi_intro_played";
+const PROMO_STORAGE_KEY = "kalburgi_plots_promo";
+const PROMO_IMAGE =
+  "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370389/DJI_0316_swsph0.jpg";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -189,6 +195,7 @@ const App = () => {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route
           path="/projects/:projectId"
           element={<ProjectDetail key={location.pathname} />}
@@ -196,6 +203,21 @@ const App = () => {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      {!showIntro && location.pathname === "/" && (
+        <PromoPopup
+          ready
+          delay={2400}
+          storageKey={PROMO_STORAGE_KEY}
+          eyebrow="Plots & communities"
+          title="Looking for land in Hubli–Dharwad?"
+          description="Browse Kalburgi developments  gated communities, plotted layouts, and commercial spaces ready for your next move."
+          ctaLabel="Explore projects"
+          ctaHref="/#portfolio"
+          secondaryLabel="Maybe later"
+          image={optimizeMediaUrl(PROMO_IMAGE, { width: 900 })}
+          imageAlt="Kalburgi Developers project aerial view"
+        />
+      )}
     </>
   );
 };

@@ -131,7 +131,7 @@ const Footer = () => {
             }}
           >
             {[
-              { label: "About", href: "/#about" },
+              { label: "About", href: "/about" },
               { label: "Portfolio", href: "/#portfolio" },
               { label: "Projects", href: "/#project-showcase" },
               { label: "Contact", href: "/#contact" },

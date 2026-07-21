@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link as RouterLink, useParams } from "react-router-dom";
+import { Link as RouterLink, Navigate, useParams } from "react-router-dom";
 import {
   Box,
   Breadcrumbs,
@@ -33,33 +33,42 @@ import { optimizeMediaUrl } from "../utils/media";
 
 const { projects, labels } = projectGridContent;
 const LIGHTBOX_IMAGE_WIDTH = 1800;
+const PROJECT_ALIASES = {
+  "galaxy-mall-interior": "galaxy-mall",
+};
 
 const fallbackHero =
   "linear-gradient(135deg, #102e25 0%, #28634e 52%, #d9c394 100%)";
 
+const buildGalleryItems = (images, gridWidth) =>
+  (images ?? []).filter(Boolean).map((src) => ({
+    src,
+    gridSrc: optimizeMediaUrl(src, { width: gridWidth }),
+    fullSrc: optimizeMediaUrl(src, {
+      width: LIGHTBOX_IMAGE_WIDTH,
+      quality: "auto:good",
+    }),
+  }));
+
 const ProjectDetail = () => {
   const { projectId } = useParams();
+  const canonicalProjectId = PROJECT_ALIASES[projectId] || projectId;
   const pageRef = useRef(null);
   const heroRef = useRef(null);
   const videoRef = useRef(null);
-  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const [lightbox, setLightbox] = useState(null);
   const reduceMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isMobile = useMediaQuery("(max-width:599.95px)");
   const isTablet = useMediaQuery("(max-width:899.95px)");
 
   const project = useMemo(
-    () => projects.find((item) => item.id === projectId),
-    [projectId],
+    () => projects.find((item) => item.id === canonicalProjectId),
+    [canonicalProjectId],
   );
 
   const relatedProjects = useMemo(
-    () => projects.filter((item) => item.id !== projectId).slice(0, 2),
-    [projectId],
-  );
-
-  const galleryImages = useMemo(
-    () => project?.gallery?.images?.filter(Boolean) ?? [],
-    [project],
+    () => projects.filter((item) => item.id !== canonicalProjectId).slice(0, 2),
+    [canonicalProjectId],
   );
 
   const galleryVideo = project?.gallery?.video || "";
@@ -75,19 +84,25 @@ const ProjectDetail = () => {
   const galleryColumns = isMobile ? 1 : isTablet ? 2 : 3;
   const galleryImageWidth = galleryColumns === 1 ? 1200 : 800;
 
-  // Stable URLs so grid, lightbox, and thumbs share cache entries.
   const galleryItems = useMemo(
-    () =>
-      galleryImages.map((src) => ({
-        src,
-        gridSrc: optimizeMediaUrl(src, { width: galleryImageWidth }),
-        fullSrc: optimizeMediaUrl(src, {
-          width: LIGHTBOX_IMAGE_WIDTH,
-          quality: "auto:good",
-        }),
-      })),
-    [galleryImages, galleryImageWidth],
+    () => buildGalleryItems(project?.gallery?.images, galleryImageWidth),
+    [project, galleryImageWidth],
   );
+
+  const subProjects = useMemo(() => {
+    const list = project?.subProjects ?? [];
+    return list.map((sub) => ({
+      ...sub,
+      galleryItems: buildGalleryItems(sub.gallery?.images, galleryImageWidth),
+    }));
+  }, [project, galleryImageWidth]);
+
+  const openLightbox = (items, index, title) => {
+    if (!items?.length) return;
+    setLightbox({ items, index, title });
+  };
+
+  const closeLightbox = () => setLightbox(null);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -136,11 +151,15 @@ const ProjectDetail = () => {
       observer.disconnect();
       releaseVideo();
     };
-  }, [videoSrc, reduceMotion, projectId]);
+  }, [videoSrc, reduceMotion, canonicalProjectId]);
 
   // Warm the HTTP cache once so lightbox clicks don't re-fetch.
   useEffect(() => {
-    if (!galleryItems.length) return undefined;
+    const allItems = [
+      ...galleryItems,
+      ...subProjects.flatMap((sub) => sub.galleryItems),
+    ];
+    if (!allItems.length) return undefined;
 
     let cancelled = false;
     let idleId;
@@ -149,7 +168,7 @@ const ProjectDetail = () => {
 
     const preload = () => {
       if (cancelled) return;
-      galleryItems.forEach(({ fullSrc }) => {
+      allItems.forEach(({ fullSrc }) => {
         const img = new Image();
         img.decoding = "async";
         img.src = fullSrc;
@@ -173,38 +192,56 @@ const ProjectDetail = () => {
         img.src = "";
       });
     };
-  }, [galleryItems]);
+  }, [galleryItems, subProjects]);
 
   useEffect(() => {
-    if (lightboxIndex === null) return undefined;
+    if (!lightbox) return undefined;
 
     videoRef.current?.pause();
 
-    const total = galleryItems.length;
+    const total = lightbox.items.length;
     if (!total) return undefined;
 
     const onKeyDown = (event) => {
       if (event.key === "ArrowRight") {
         event.preventDefault();
-        setLightboxIndex((current) =>
-          current === null ? 0 : (current + 1) % total,
+        setLightbox((current) =>
+          current
+            ? {
+                ...current,
+                index: (current.index + 1) % current.items.length,
+              }
+            : current,
         );
       }
 
       if (event.key === "ArrowLeft") {
         event.preventDefault();
-        setLightboxIndex((current) =>
-          current === null ? total - 1 : (current - 1 + total) % total,
+        setLightbox((current) =>
+          current
+            ? {
+                ...current,
+                index:
+                  (current.index - 1 + current.items.length) %
+                  current.items.length,
+              }
+            : current,
         );
       }
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [galleryItems.length, lightboxIndex]);
+  }, [lightbox]);
 
-  const lightboxOpen =
-    lightboxIndex !== null && lightboxIndex < galleryItems.length;
+  const lightboxOpen = Boolean(lightbox?.items?.length);
+  const lightboxItems = lightbox?.items ?? [];
+  const lightboxIndex = lightbox?.index ?? 0;
+  const lightboxTitle = lightbox?.title ?? "";
+
+  if (PROJECT_ALIASES[projectId]) {
+    return <Navigate to={`/projects/${PROJECT_ALIASES[projectId]}`} replace />;
+  }
 
   if (!project) {
     return <NotFound project />;
@@ -679,6 +716,74 @@ const ProjectDetail = () => {
                   </Box>
                 </Box>
 
+                {project.spotlight && (
+                  <Box
+                    data-reveal
+                    sx={{
+                      position: "relative",
+                      overflow: "hidden",
+                      p: { xs: 2.5, md: 3.5 },
+                      borderRadius: {
+                        xs: "24px 12px 40px 12px",
+                        md: "32px 16px 56px 16px",
+                      },
+                      bgcolor: "#173a2f",
+                      color: "#fffaf2",
+                      boxShadow: "0 22px 50px rgba(23,58,47,0.22)",
+                    }}
+                  >
+                    <Box
+                      aria-hidden="true"
+                      sx={{
+                        position: "absolute",
+                        top: "-40%",
+                        right: "-18%",
+                        width: { xs: 180, md: 280 },
+                        aspectRatio: "1",
+                        borderRadius: "50%",
+                        background:
+                          "radial-gradient(circle, rgba(216,195,156,0.28), transparent 68%)",
+                        pointerEvents: "none",
+                      }}
+                    />
+                    <Stack
+                      spacing={1.4}
+                      sx={{ position: "relative", zIndex: 1, maxWidth: 520 }}
+                    >
+                      <Typography
+                        variant="overline"
+                        sx={{
+                          color: "#d8c39c",
+                          fontWeight: 800,
+                          letterSpacing: 1.5,
+                        }}
+                      >
+                        {project.spotlight.eyebrow || labels.featuredAmenity}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          fontFamily: '"Manrope", sans-serif',
+                          fontWeight: 700,
+                          fontSize: { xs: "1.65rem", md: "2.1rem" },
+                          lineHeight: 1.15,
+                          letterSpacing: "-0.03em",
+                        }}
+                      >
+                        {project.spotlight.title}
+                      </Typography>
+                      <Typography
+                        sx={{
+                          color: "rgba(255,250,242,0.78)",
+                          fontSize: { xs: "0.98rem", md: "1.05rem" },
+                          lineHeight: 1.7,
+                        }}
+                      >
+                        {project.spotlight.description}
+                      </Typography>
+                    </Stack>
+                  </Box>
+                )}
+
                 <Box data-reveal>
                   <Typography
                     variant="overline"
@@ -769,29 +874,48 @@ const ProjectDetail = () => {
                       flexWrap="wrap"
                       sx={{ mt: 1.5 }}
                     >
-                      {project.amenities.map((amenity) => (
-                        <Chip
-                          key={amenity}
-                          label={amenity}
-                          sx={{
-                            bgcolor: "rgba(255,250,242,0.9)",
-                            border: "1px solid rgba(31,79,63,0.14)",
-                            fontWeight: 600,
-                            transition:
-                              "transform 180ms ease, background-color 180ms ease",
-                            "&:nth-of-type(odd)": {
-                              transform: "rotate(-1deg)",
-                            },
-                            "&:nth-of-type(even)": {
-                              transform: "rotate(1deg)",
-                            },
-                            "&:hover": {
-                              transform: "translateY(-3px) rotate(0deg)",
-                              bgcolor: "rgba(216,195,156,0.24)",
-                            },
-                          }}
-                        />
-                      ))}
+                      {project.amenities.map((amenity) => {
+                        const isSpotlight =
+                          project.spotlight?.title &&
+                          amenity
+                            .toLowerCase()
+                            .includes(project.spotlight.title.toLowerCase());
+
+                        return (
+                          <Chip
+                            key={amenity}
+                            label={amenity}
+                            sx={{
+                              bgcolor: isSpotlight
+                                ? "primary.main"
+                                : "rgba(255,250,242,0.9)",
+                              color: isSpotlight ? "#fffaf2" : "text.primary",
+                              border: isSpotlight
+                                ? "1px solid transparent"
+                                : "1px solid rgba(31,79,63,0.14)",
+                              fontWeight: isSpotlight ? 800 : 600,
+                              transition:
+                                "transform 180ms ease, background-color 180ms ease",
+                              "&:nth-of-type(odd)": {
+                                transform: isSpotlight
+                                  ? "none"
+                                  : "rotate(-1deg)",
+                              },
+                              "&:nth-of-type(even)": {
+                                transform: isSpotlight
+                                  ? "none"
+                                  : "rotate(1deg)",
+                              },
+                              "&:hover": {
+                                transform: "translateY(-3px) rotate(0deg)",
+                                bgcolor: isSpotlight
+                                  ? "primary.dark"
+                                  : "rgba(216,195,156,0.24)",
+                              },
+                            }}
+                          />
+                        );
+                      })}
                     </Stack>
                   </Box>
                 )}
@@ -927,18 +1051,30 @@ const ProjectDetail = () => {
                   flexWrap="wrap"
                   sx={{ mt: 3 }}
                 >
-                  {project.quickFacts.map((fact) => (
-                    <Chip
-                      key={fact}
-                      label={fact}
-                      size="small"
-                      variant="outlined"
-                      sx={{
-                        color: "#fffaf2",
-                        borderColor: "rgba(255,255,255,0.22)",
-                      }}
-                    />
-                  ))}
+                  {project.quickFacts.map((fact) => {
+                    const isSpotlight =
+                      project.spotlight?.title &&
+                      fact
+                        .toLowerCase()
+                        .includes(project.spotlight.title.toLowerCase());
+
+                    return (
+                      <Chip
+                        key={fact}
+                        label={fact}
+                        size="small"
+                        variant={isSpotlight ? "filled" : "outlined"}
+                        sx={{
+                          color: isSpotlight ? "#143228" : "#fffaf2",
+                          bgcolor: isSpotlight ? "#d8c39c" : "transparent",
+                          borderColor: isSpotlight
+                            ? "transparent"
+                            : "rgba(255,255,255,0.22)",
+                          fontWeight: isSpotlight ? 800 : 600,
+                        }}
+                      />
+                    );
+                  })}
                 </Stack>
               </Box>
             </Grid>
@@ -1013,7 +1149,9 @@ const ProjectDetail = () => {
                       key={`${item.src}-${index}`}
                       component="button"
                       type="button"
-                      onClick={() => setLightboxIndex(index)}
+                      onClick={() =>
+                        openLightbox(galleryItems, index, project.title)
+                      }
                       aria-label={`Enlarge ${project.title} gallery image ${index + 1}`}
                       sx={{
                         appearance: "none",
@@ -1084,6 +1222,337 @@ const ProjectDetail = () => {
               </Box>
             )}
           </Box>
+
+          {subProjects.length > 0 && (
+            <Box
+              data-reveal
+              id="sub-projects"
+              sx={{
+                mt: { xs: 5, md: 8 },
+                scrollMarginTop: { xs: 88, md: 100 },
+              }}
+            >
+              <Typography
+                variant="overline"
+                sx={{
+                  color: "primary.main",
+                  fontWeight: 800,
+                  letterSpacing: 1.3,
+                }}
+              >
+                {labels.subProjects}
+              </Typography>
+              <Typography
+                sx={{
+                  mt: 0.6,
+                  mb: { xs: 2.5, md: 3.5 },
+                  maxWidth: "42ch",
+                  color: "text.secondary",
+                  fontSize: { xs: "1rem", md: "1.08rem" },
+                  lineHeight: 1.55,
+                }}
+              >
+                Connected phases under {project.title}, each with its own story
+                and gallery.
+              </Typography>
+
+              <Stack spacing={{ xs: 4, md: 6 }}>
+                {subProjects.map((sub) => {
+                  const hasSubGallery = sub.galleryItems.length > 0;
+
+                  return (
+                    <Box
+                      key={sub.id}
+                      id={sub.id}
+                      sx={{
+                        scrollMarginTop: { xs: 88, md: 100 },
+                        p: { xs: 2.25, md: 3.5 },
+                        borderRadius: {
+                          xs: "24px 12px 36px 12px",
+                          md: "32px 16px 48px 16px",
+                        },
+                        border: "1px solid rgba(31,79,63,0.14)",
+                        bgcolor: "rgba(255,250,242,0.78)",
+                        boxShadow: "0 18px 44px rgba(31,79,63,0.07)",
+                      }}
+                    >
+                      <Stack
+                        direction={{ xs: "column", sm: "row" }}
+                        alignItems={{ xs: "flex-start", sm: "center" }}
+                        justifyContent="space-between"
+                        gap={1.5}
+                      >
+                        <Box>
+                          <Typography
+                            variant="overline"
+                            sx={{
+                              color: "#b89a6a",
+                              fontWeight: 800,
+                              letterSpacing: 1.4,
+                            }}
+                          >
+                            {sub.type || "Sub project"}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              mt: 0.4,
+                              fontFamily: '"Manrope", sans-serif',
+                              fontWeight: 700,
+                              fontSize: { xs: "1.45rem", md: "1.85rem" },
+                              letterSpacing: "-0.03em",
+                              color: "#143228",
+                              lineHeight: 1.15,
+                            }}
+                          >
+                            {sub.title}
+                          </Typography>
+                        </Box>
+                        {sub.status ? (
+                          <Chip
+                            label={sub.status}
+                            size="small"
+                            sx={{
+                              bgcolor: "primary.main",
+                              color: "#fffaf2",
+                              fontWeight: 700,
+                            }}
+                          />
+                        ) : null}
+                      </Stack>
+
+                      {sub.description ? (
+                        <Typography
+                          sx={{
+                            mt: 2,
+                            color: "text.secondary",
+                            lineHeight: 1.75,
+                            maxWidth: "62ch",
+                          }}
+                        >
+                          {sub.description}
+                        </Typography>
+                      ) : null}
+
+                      {(sub.quickFacts?.length > 0 || sub.area) && (
+                        <Stack
+                          direction="row"
+                          spacing={0.8}
+                          useFlexGap
+                          flexWrap="wrap"
+                          sx={{ mt: 2 }}
+                        >
+                          {sub.area ? (
+                            <Chip
+                              label={sub.area}
+                              size="small"
+                              sx={{
+                                bgcolor: "rgba(31,79,63,0.08)",
+                                fontWeight: 700,
+                              }}
+                            />
+                          ) : null}
+                          {(sub.quickFacts ?? []).map((fact) => (
+                            <Chip
+                              key={fact}
+                              label={fact}
+                              size="small"
+                              variant="outlined"
+                              sx={{
+                                borderColor: "rgba(31,79,63,0.2)",
+                                fontWeight: 600,
+                              }}
+                            />
+                          ))}
+                        </Stack>
+                      )}
+
+                      {sub.highlights?.length > 0 && (
+                        <Box
+                          component="ul"
+                          sx={{
+                            display: "grid",
+                            gridTemplateColumns: {
+                              xs: "1fr",
+                              md: "repeat(2, minmax(0, 1fr))",
+                            },
+                            gap: 1,
+                            mt: 2.5,
+                            mb: 0,
+                            p: 0,
+                            listStyle: "none",
+                          }}
+                        >
+                          {sub.highlights.map((highlight, index) => (
+                            <Box
+                              component="li"
+                              key={highlight}
+                              sx={{
+                                display: "flex",
+                                gap: 1.2,
+                                alignItems: "flex-start",
+                                p: 1.4,
+                                borderRadius: 2,
+                                bgcolor: "rgba(31,79,63,0.04)",
+                                border: "1px solid rgba(31,79,63,0.08)",
+                              }}
+                            >
+                              <Typography
+                                sx={{
+                                  color: "primary.main",
+                                  fontWeight: 900,
+                                  fontSize: "0.75rem",
+                                  pt: 0.2,
+                                }}
+                              >
+                                {String(index + 1).padStart(2, "0")}
+                              </Typography>
+                              <Typography
+                                sx={{
+                                  color: "text.secondary",
+                                  lineHeight: 1.5,
+                                  fontSize: "0.92rem",
+                                }}
+                              >
+                                {highlight}
+                              </Typography>
+                            </Box>
+                          ))}
+                        </Box>
+                      )}
+
+                      <Box sx={{ mt: { xs: 3, md: 3.5 } }}>
+                        <Stack
+                          direction="row"
+                          alignItems="baseline"
+                          justifyContent="space-between"
+                          gap={1}
+                          sx={{ mb: 1.5 }}
+                        >
+                          <Typography
+                            variant="overline"
+                            sx={{
+                              color: "primary.main",
+                              fontWeight: 800,
+                              letterSpacing: 1.2,
+                            }}
+                          >
+                            {labels.subProjectGallery}
+                          </Typography>
+                          {hasSubGallery ? (
+                            <Typography
+                              sx={{
+                                color: "primary.main",
+                                fontSize: "0.78rem",
+                                fontWeight: 800,
+                              }}
+                            >
+                              {sub.galleryItems.length}{" "}
+                              {sub.galleryItems.length === 1
+                                ? "image"
+                                : "images"}
+                            </Typography>
+                          ) : null}
+                        </Stack>
+
+                        {hasSubGallery ? (
+                          <ImageList
+                            variant="masonry"
+                            cols={galleryColumns}
+                            gap={12}
+                            sx={{ m: 0, overflow: "visible" }}
+                          >
+                            {sub.galleryItems.map((item, index) => (
+                              <ImageListItem
+                                key={`${sub.id}-${item.src}-${index}`}
+                                component="button"
+                                type="button"
+                                onClick={() =>
+                                  openLightbox(
+                                    sub.galleryItems,
+                                    index,
+                                    sub.title,
+                                  )
+                                }
+                                aria-label={`Enlarge ${sub.title} gallery image ${index + 1}`}
+                                sx={{
+                                  appearance: "none",
+                                  p: 0,
+                                  border: 0,
+                                  cursor: "zoom-in",
+                                  width: "100%",
+                                  minWidth: 0,
+                                  borderRadius:
+                                    index % 3 === 0
+                                      ? "24px 10px 24px 10px"
+                                      : index % 3 === 1
+                                        ? "10px 24px 10px 24px"
+                                        : 2.5,
+                                  display: "block",
+                                  overflow: "hidden",
+                                  bgcolor: "rgba(31,79,63,0.08)",
+                                  boxShadow: "0 12px 30px rgba(31,79,63,0.08)",
+                                  transition:
+                                    "transform 280ms ease, box-shadow 280ms ease",
+                                  "&:hover": {
+                                    transform: "translateY(-4px)",
+                                    boxShadow:
+                                      "0 20px 44px rgba(31,79,63,0.16)",
+                                    "& img": { transform: "scale(1.05)" },
+                                  },
+                                  "&:focus-visible": {
+                                    outline: "3px solid",
+                                    outlineColor: "primary.main",
+                                    outlineOffset: 3,
+                                  },
+                                }}
+                              >
+                                <img
+                                  src={item.gridSrc}
+                                  alt={`${sub.title} gallery ${index + 1}`}
+                                  loading="lazy"
+                                  decoding="async"
+                                  style={{
+                                    width: "100%",
+                                    height: "auto",
+                                    display: "block",
+                                    transition: "transform 500ms ease",
+                                  }}
+                                />
+                              </ImageListItem>
+                            ))}
+                          </ImageList>
+                        ) : (
+                          <Box
+                            sx={{
+                              display: "grid",
+                              placeItems: "center",
+                              gap: 1,
+                              minHeight: 160,
+                              p: 2.5,
+                              borderRadius: "20px 20px 36px 20px",
+                              border: "1px dashed rgba(31,79,63,0.25)",
+                              bgcolor: "rgba(255,255,255,0.45)",
+                              textAlign: "center",
+                            }}
+                          >
+                            <Typography
+                              sx={{
+                                color: "text.secondary",
+                                maxWidth: "34ch",
+                                fontSize: "0.92rem",
+                              }}
+                            >
+                              {labels.galleryEmpty}
+                            </Typography>
+                          </Box>
+                        )}
+                      </Box>
+                    </Box>
+                  );
+                })}
+              </Stack>
+            </Box>
+          )}
 
           {relatedProjects.length > 0 && (
             <Box data-reveal sx={{ mt: { xs: 5, md: 8 } }}>
@@ -1164,10 +1633,10 @@ const ProjectDetail = () => {
       {lightboxOpen ? (
         <Dialog
           open
-          onClose={() => setLightboxIndex(null)}
+          onClose={closeLightbox}
           fullScreen
           TransitionProps={{ timeout: reduceMotion ? 0 : 220 }}
-          aria-label={`${project.title} gallery viewer`}
+          aria-label={`${lightboxTitle} gallery viewer`}
           slotProps={{
             backdrop: {
               sx: { bgcolor: "rgba(0,0,0,0.88)" },
@@ -1209,7 +1678,7 @@ const ProjectDetail = () => {
                   fontSize: { xs: "0.95rem", md: "1rem" },
                 }}
               >
-                {project.title}
+                {lightboxTitle}
               </Typography>
               <Typography
                 sx={{
@@ -1218,12 +1687,12 @@ const ProjectDetail = () => {
                   fontWeight: 600,
                 }}
               >
-                {`${lightboxIndex + 1} / ${galleryItems.length}`}
+                {`${lightboxIndex + 1} / ${lightboxItems.length}`}
               </Typography>
             </Box>
             <IconButton
               aria-label="Close gallery"
-              onClick={() => setLightboxIndex(null)}
+              onClick={closeLightbox}
               sx={{
                 color: "#fffaf2",
                 bgcolor: "rgba(255,255,255,0.08)",
@@ -1244,15 +1713,20 @@ const ProjectDetail = () => {
               py: { xs: 2, md: 3 },
             }}
           >
-            {galleryItems.length > 1 && (
+            {lightboxItems.length > 1 && (
               <>
                 <IconButton
                   aria-label="Previous image"
                   onClick={() =>
-                    setLightboxIndex(
-                      (current) =>
-                        ((current ?? 0) - 1 + galleryItems.length) %
-                        galleryItems.length,
+                    setLightbox((current) =>
+                      current
+                        ? {
+                            ...current,
+                            index:
+                              (current.index - 1 + current.items.length) %
+                              current.items.length,
+                          }
+                        : current,
                     )
                   }
                   sx={{
@@ -1273,8 +1747,13 @@ const ProjectDetail = () => {
                 <IconButton
                   aria-label="Next image"
                   onClick={() =>
-                    setLightboxIndex(
-                      (current) => ((current ?? 0) + 1) % galleryItems.length,
+                    setLightbox((current) =>
+                      current
+                        ? {
+                            ...current,
+                            index: (current.index + 1) % current.items.length,
+                          }
+                        : current,
                     )
                   }
                   sx={{
@@ -1295,15 +1774,14 @@ const ProjectDetail = () => {
               </>
             )}
 
-            {/* All full images stay mounted while open — next/prev hits cache. */}
-            {galleryItems.map((item, index) => {
+            {lightboxItems.map((item, index) => {
               const isActive = lightboxIndex === index;
               return (
                 <Box
                   key={item.fullSrc}
                   component="img"
                   src={item.fullSrc}
-                  alt={`${project.title} gallery ${index + 1}`}
+                  alt={`${lightboxTitle} gallery ${index + 1}`}
                   decoding="async"
                   draggable={false}
                   sx={{
@@ -1320,7 +1798,7 @@ const ProjectDetail = () => {
             })}
           </Box>
 
-          {galleryItems.length > 1 && (
+          {lightboxItems.length > 1 && (
             <Stack
               direction="row"
               spacing={1}
@@ -1334,14 +1812,18 @@ const ProjectDetail = () => {
                 "&::-webkit-scrollbar": { display: "none" },
               }}
             >
-              {galleryItems.map((item, index) => {
+              {lightboxItems.map((item, index) => {
                 const isActive = index === lightboxIndex;
                 return (
                   <Box
                     key={`${item.src}-thumb-${index}`}
                     component="button"
                     type="button"
-                    onClick={() => setLightboxIndex(index)}
+                    onClick={() =>
+                      setLightbox((current) =>
+                        current ? { ...current, index } : current,
+                      )
+                    }
                     aria-label={`Show image ${index + 1}`}
                     aria-current={isActive ? "true" : undefined}
                     sx={{

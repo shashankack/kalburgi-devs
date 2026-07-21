@@ -13,7 +13,7 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 
 const LEFT_LINKS = [
-  { name: "About", href: "/#about" },
+  { name: "About", href: "/about" },
   { name: "Portfolio", href: "/#portfolio" },
 ];
 
@@ -181,7 +181,7 @@ const Navbar = () => {
             </Button>
           </Stack>
 
-          {/* Mobile menu button — spacer keeps logo visually centered */}
+          {/* Mobile menu button  spacer keeps logo visually centered */}
           <IconButton
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"

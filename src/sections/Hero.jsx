@@ -3,6 +3,8 @@ import { Box, useTheme, useMediaQuery } from "@mui/material";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import MarqueeBanner from "../components/MarqueeBanner";
+
 gsap.registerPlugin(ScrollTrigger);
 
 const Hero = () => {
@@ -16,7 +18,9 @@ const Hero = () => {
   const [mediaReady, setMediaReady] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia(`(max-width:${theme.breakpoints.values.sm}px)`);
+    const media = window.matchMedia(
+      `(max-width:${theme.breakpoints.values.sm}px)`,
+    );
     const sync = () => {
       setIsMobile(media.matches);
       setMediaReady(false);
@@ -135,8 +139,8 @@ const Hero = () => {
           position: "absolute",
           left: "50%",
           bottom: {
-            xs: "calc(28px + env(safe-area-inset-bottom, 0px))",
-            md: 40,
+            xs: "calc(56px + env(safe-area-inset-bottom, 0px))",
+            md: 72,
           },
           display: "flex",
           flexDirection: "column",
@@ -144,6 +148,7 @@ const Hero = () => {
           gap: 1,
           transform: "translateX(-50%)",
           color: "#fff",
+          zIndex: 2,
         }}
       >
         <Box
@@ -155,6 +160,29 @@ const Hero = () => {
             transformOrigin: "top center",
             opacity: mediaReady || reduceMotion ? undefined : 0,
           }}
+        />
+      </Box>
+      <Box
+        sx={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          bottom: 0,
+          zIndex: 3,
+        }}
+      >
+        <MarqueeBanner
+          words={[
+            "A NEW CHAPTER OF PREMIUM NATURE LIVING",
+            "COMING SOON",
+            "AVK GARDENIA",
+          ]}
+          separator="●"
+          bgColor="#d8c39c"
+          color="#102e25"
+          speed={60}
+          direction="left"
+          pauseOnHover
         />
       </Box>
     </Box>

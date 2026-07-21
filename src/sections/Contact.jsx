@@ -287,13 +287,21 @@ const Contact = () => {
               >
                 <Typography
                   variant="h4"
-                  sx={{ color: "primary.main", fontSize: { xs: "1.45rem", md: "1.8rem" } }}
+                  sx={{
+                    color: "primary.main",
+                    fontSize: { xs: "1.45rem", md: "1.8rem" },
+                  }}
                 >
                   Request a callback
                 </Typography>
                 <Typography
                   variant="body2"
-                  sx={{ mt: 0.7, mb: 3, color: "text.secondary", lineHeight: 1.65 }}
+                  sx={{
+                    mt: 0.7,
+                    mb: 3,
+                    color: "text.secondary",
+                    lineHeight: 1.65,
+                  }}
                 >
                   Share a few details and we’ll get back to you shortly.
                 </Typography>
@@ -362,7 +370,7 @@ const Contact = () => {
                   sx={{
                     mt: 2,
                     py: 1.25,
-                    borderRadius: 99,
+                    borderRadius: 1.5,
                     bgcolor: "primary.main",
                     fontWeight: 800,
                     textTransform: "none",

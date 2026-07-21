@@ -30,9 +30,10 @@ const Portfolio = () => {
 
   const projects = projectGridContent.projects;
   const metrics = [
-    { value: projects.length, label: "Portfolio projects" },
+    { value: projects.length, label: "Flagship completed projects" },
     {
-      value: projects.filter((project) => project.status === "Completed").length,
+      value: projects.filter((project) => project.status === "Completed")
+        .length,
       label: "Completed projects",
     },
     {
@@ -215,9 +216,8 @@ const Portfolio = () => {
                 lineHeight: 1.68,
               }}
             >
-              A growing portfolio of residential communities, nature-led
-              estates and commercial landmarks across the Hubli–Dharwad
-              region.
+              A growing portfolio of residential communities, nature-led estates
+              and commercial landmarks across the Hubli–Dharwad region.
             </Typography>
             <Button
               href="#project-showcase"

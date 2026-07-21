@@ -13,6 +13,7 @@ export const projectGridContent = {
     notFoundTitle: "Project not found",
     notFoundCopy: "This project is unavailable or the link may be incorrect.",
     returnHome: "Return home",
+    featuredAmenity: "Featured amenity",
     carousel: "Featured property developments",
     previous: "Previous project",
     next: "Next project",
@@ -23,6 +24,8 @@ export const projectGridContent = {
     amenities: "Planned amenities",
     project: "Project",
     available: "available",
+    subProjects: "Sub projects",
+    subProjectGallery: "Extension gallery",
   },
   projects: [
     {
@@ -30,17 +33,18 @@ export const projectGridContent = {
       title: "AVK Gardenia",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
-      reference: "106–107",
-      type: "Residential Development",
+      reference: "67/1",
+      type: "Premium Gated Community",
       status: "Upcoming",
       units: "Details on request",
       area: "Details on request",
       summary: "An upcoming Kalburgi Gardenia community phase.",
       description:
-        "AVK Gardenia is an upcoming residential development from Kalburgi Developers. Detailed plans, availability and launch information will be published when confirmed.",
+        "AVK Gardenia is an upcoming N:A & KJP approved residential development from Kalburgi Developers. Detailed plans, availability and launch information will be published when confirmed.",
+
       quickFacts: ["Upcoming project", "Residential"],
       highlights: [
-        "Upcoming Kalburgi Developers project",
+        "Upcoming N:A & KJP approved project",
         "Project details will be announced shortly",
       ],
       amenities: [],
@@ -104,19 +108,25 @@ export const projectGridContent = {
       title: "Galaxy Mall",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
-      reference: "597",
-      type: "Commercial Development",
+      reference: "597, 618–620",
+      type: "Shopping Mall",
       status: "Completed",
       units: "Shopping Mall",
       area: "3 Lakh sq ft",
       summary:
-        "A vibrant, completed shopping destination spanning three lakh square feet.",
+        "A vibrant, completed shopping destination spanning three lakh square feet  exterior and interiors.",
       description:
-        "Galaxy Mall is a vibrant shopping mall with approximately three lakh square feet of built space. The commercial development is complete, with completion certification and handover recorded.",
-      quickFacts: ["3 lakh sq ft", "Shopping mall", "CC & handover"],
+        "Galaxy Mall is a vibrant shopping mall with approximately three lakh square feet of built space. The commercial development is complete  from the exterior shell through finished retail interiors and common areas  with completion certification and handover recorded.",
+      quickFacts: [
+        "3 lakh sq ft",
+        "Shopping mall",
+        "CC & handover",
+        "Interiors",
+      ],
       highlights: [
         "Approximately three lakh square feet",
         "Vibrant commercial shopping destination",
+        "Finished retail interiors and common areas",
         "Completed with certification and handover",
       ],
       amenities: [],
@@ -125,53 +135,16 @@ export const projectGridContent = {
       brochureUrl: "",
       masterPlanUrl: "",
       thumbnail:
-        "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370389/DJI_0316_swsph0.jpg",
+        "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370397/DJI_0597_dpfvvt.jpg",
       gallery: {
         images: [
-          "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370390/DJI_0319_vvqe8u.jpg",
-          "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370391/DJI_0325_svxzyl.jpg",
           "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370397/DJI_0597_dpfvvt.jpg",
-          "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370391/DJI_0300_ripkt4.jpg",
           "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370396/DJI_0609_uckire.jpg",
-          "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370392/DJI_0296_xiweag.jpg",
-          "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370394/DJI_0312_ccnjf0.jpg",
           "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370398/DJI_0604_ajwiru.jpg",
+          "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370569/DJI_0618_bkpjvn.jpg",
         ],
         video:
-          "https://res.cloudinary.com/f7tjcerd/video/upload/v1784370406/galaxy-mall_eeuivr.mp4",
-      },
-    },
-    {
-      id: "galaxy-mall-interior",
-      title: "Galaxy Mall Interior",
-      region: "Hubli-Dharwad, Karnataka",
-      location: "Hubli-Dharwad, Karnataka",
-      reference: "618–620",
-      type: "Commercial Interior",
-      status: "Completed",
-      units: "Interior Spaces",
-      area: "Details on request",
-      summary: "Interior spaces and finishes within the completed Galaxy Mall.",
-      description:
-        "Galaxy Mall Interior showcases the finished commercial interiors within Galaxy Mall, spanning retail environments and common areas that complete the shopping experience.",
-      quickFacts: ["Mall interiors", "Completed"],
-      highlights: [
-        "Finished commercial interior spaces",
-        "Part of the completed Galaxy Mall development",
-      ],
-      amenities: [],
-      brochureLabel: "Download E-Brochure",
-      masterPlanLabel: "View Master Plan",
-      brochureUrl: "",
-      masterPlanUrl: "",
-      thumbnail:
-        "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370569/DJI_0618_bkpjvn.jpg",
-      gallery: {
-        images: [
-          "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370568/DJI_0619_ixyp1r.jpg",
-        ],
-        video:
-          "https://res.cloudinary.com/f7tjcerd/video/upload/v1784370579/galaxy-mall-interior_rjca2x.mp4",
+          "https://res.cloudinary.com/f7tjcerd/video/upload/v1784626969/galaxy-mall_q2uhzl.mp4",
       },
     },
     {
@@ -185,9 +158,9 @@ export const projectGridContent = {
       units: "Details on request",
       area: "15 Acres",
       summary:
-        "A completed 15-acre residential layout in Keshwapur with civic handover.",
+        "A completed 15-acre residential layout in Keshwapur Estate with civic handover.",
       description:
-        "Padmavathi Estates is a 15-acre residential layout in Keshwapur. The development is complete, with Hubli-Dharwad Municipal Corporation handover and completion certification recorded.",
+        "Padmavathi Estates is a 15-acre residential layout in Keshwapur Estate. The development is complete, with Hubli-Dharwad Municipal Corporation handover and completion certification recorded.",
       quickFacts: ["15 acres", "Completed", "HDMC handover"],
       highlights: [
         "Completed residential layout",
@@ -259,13 +232,15 @@ export const projectGridContent = {
       status: "Completed",
       units: "Details on request",
       area: "5 Acres",
-      summary: "A completed five-acre residential development.",
+      summary:
+        "A completed five-acre residential development with Sundar Town Extension as a connected growth phase.",
       description:
-        "Sundar Town is a completed residential development spread across five acres in the Hubli-Dharwad region.",
-      quickFacts: ["5 acres", "Residential", "Completed"],
+        "Sundar Town is a completed residential development spread across five acres in the Hubli–Dharwad region. The community continues through Sundar Town Extension  a related phase with its own gallery and project story, planned as a natural expansion of the original layout.",
+      quickFacts: ["5 acres", "Residential", "Completed", "Extension phase"],
       highlights: [
         "Five-acre residential development",
         "Development work completed",
+        "Sundar Town Extension  connected sub-project with dedicated gallery",
       ],
       amenities: [],
       brochureLabel: "Download E-Brochure",
@@ -284,33 +259,59 @@ export const projectGridContent = {
         video:
           "https://res.cloudinary.com/f7tjcerd/video/upload/v1784371313/sundar-town_oplitm.mp4",
       },
+      subProjects: [
+        {
+          id: "sundar-town-extension",
+          title: "Sundar Town Extension",
+          status: "Ongoing",
+          type: "Residential Extension",
+          area: "Details on request",
+          summary:
+            "An extension phase of Sundar Town, expanding the residential community with its own layout identity.",
+          description:
+            "Sundar Town Extension continues the Sundar Town story as a dedicated sub-project. Planned as a connected residential expansion, it carries forward the neighbourhood character of the original town while standing as its own phase  with a separate gallery for progress, plots, and site views.",
+          quickFacts: [
+            "Extension phase",
+            "Residential",
+            "Linked to Sundar Town",
+          ],
+          highlights: [
+            "Connected expansion of the Sundar Town community",
+            "Separate gallery documenting the extension phase",
+            "Residential layout continuity with the parent project",
+          ],
+          gallery: {
+            images: [
+              "https://res.cloudinary.com/f7tjcerd/image/upload/v1784636393/EV5A0221_p3cy7c.jpg",
+              "https://res.cloudinary.com/f7tjcerd/image/upload/v1784636397/EV5A0216_esxavw.jpg",
+              "https://res.cloudinary.com/f7tjcerd/image/upload/v1784636392/EV5A0210_r02lju.jpg",
+            ],
+            video: "",
+          },
+        },
+      ],
     },
     {
-      id: "gopankoppa",
-      title: "Gopankoppa Village",
+      id: "avk-madhuban",
+      title: "AVK Madhuban",
       region: "Hubli, Karnataka",
-      location: "R.S.No.67/1, Gopankoppa Village, Hubli, Karnataka",
-      type: "Residential Plotted Development",
+      location: "Hubli-Dharwad, Karnataka",
+      reference: "205",
+      type: "Residential Development",
       status: "Ongoing",
-      units: "43 Plots",
-      area: "25,394 sqm (273,242 sqft)",
+      units: "Details on request",
+      area: "Details on request",
       summary:
-        "Premium plotted development with clear approvals and a compact, execution-ready layout.",
+        "A N:A & KJP approved development with approximately 70% of work completed. Upcoming development UGD and Waterlines are in progress.",
       description:
-        "Premium farm house and residential layout with standardized 18m x 30m plots alongside odd-shaped inventory. Clear documentation and civic approvals are in place for immediate execution.",
-      quickFacts: ["43 plots", "9m / 12m roads", "Approvals in place"],
+        "AVK Madhuban is N:A & KJP approved development with approximately 70% of work completed. Upcoming development UGD and Waterlines are in progress.",
+      quickFacts: ["N:A & KJP approved", "70% work completed"],
       highlights: [
-        "43 residential and farm plots",
-        "Standardized 18m x 30m sizing",
-        "Wide internal roads (9m, 12m)",
-        "Clear site plan and approvals",
+        "N:A & KJP approved development",
+        "Approximately 70% of development work completed",
+        "Upcoming development UGD and Waterlines are in progress",
       ],
-      amenities: [
-        "Gated community entry",
-        "Street lighting on all roads",
-        "Water and drainage network",
-        "6m sidewalks",
-      ],
+      amenities: [],
       brochureLabel: "Download E-Brochure",
       masterPlanLabel: "View Master Plan",
       brochureUrl: "",
@@ -319,32 +320,69 @@ export const projectGridContent = {
       gallery: { images: [], video: "" },
     },
     {
-      id: "byahatti",
-      title: "Byahatti Village",
-      region: "Dharwad, Karnataka",
-      location:
-        "R.S.No.915 (Part) + 916 (Part) + 917 (Part), Byahatti, Hubli Taluk, Dharwad",
-      type: "Residential Plotted Development",
+      id: "saini-gold-fields",
+      title: "Saini Gold Fields",
+      region: "Hubli-Dharwad, Karnataka",
+      location: "Hubli-Dharwad, Karnataka",
+      reference: "205",
+      type: "Gold Fields Development",
       status: "Upcoming",
-      units: "116 Plots",
-      area: "20,508 sqm (220,666 sqft)",
+      units: "Details on request",
+      area: "Details on request",
       summary:
-        "Large-format plotted community positioned for long-term growth demand.",
+        "A gold fields development with approximately 90% of work completed.",
       description:
-        "Large-format mixed-use residential layout on the Dharwad growth corridor. Diverse plot sizes from 9x12m to 12m-wide plots are designed for varied buyer profiles and investment goals.",
-      quickFacts: ["116 plots", "Growth corridor", "Varied plot sizes"],
+        "Saini Gold Fields is a gold fields development currently nearing completion, with approximately 90% of development work recorded as complete.",
+      quickFacts: ["Gold fields", "90% work completed"],
       highlights: [
-        "116 plots in multiple sizes",
-        "Growth corridor connectivity",
-        "10m, 12m, 10x18m plot options",
-        "Infrastructure-first development",
+        "Gold fields project",
+        "Approximately 90% of development work completed",
+      ],
+      amenities: [],
+      brochureLabel: "Download E-Brochure",
+      masterPlanLabel: "View Master Plan",
+      brochureUrl: "",
+      masterPlanUrl: "",
+      thumbnail:
+        "https://res.cloudinary.com/f7tjcerd/image/upload/v1784635999/DJI_0157_1_xnnf1t.png",
+      gallery: {
+        images: [],
+        video:
+          "https://res.cloudinary.com/f7tjcerd/video/upload/v1784635932/saini-gold-fields_glcxel.mp4",
+      },
+    },
+    {
+      id: "jadav-park",
+      title: "Jadav Park",
+      region: "Hubli-Dharwad, Karnataka",
+      location: "Hubli-Dharwad, Karnataka",
+      reference: "Details on request",
+      type: "Residential Development",
+      status: "Completed",
+      units: "Details on request",
+      area: "5 Acres",
+      summary:
+        "Home to Jadav Lounge  a shared community space at the heart of this completed five-acre residential development.",
+      description:
+        "Jadav Park is a completed five-acre residential development in Hubli–Dharwad. At its heart is Jadav Lounge, a welcoming gathering space for everyday meetups, celebrations, and neighbourly connection  so residents can unwind without leaving the neighbourhood.",
+      quickFacts: ["Jadav Lounge", "5 acres", "Residential", "Completed"],
+      highlights: [
+        "Jadav Lounge  signature community gathering & leisure space",
+        "Five-acre completed residential development",
+        "Neighbourhood living with shared amenities on site",
+        "Positioned for families seeking a settled Hubli–Dharwad address",
       ],
       amenities: [
-        "Park and green spaces",
-        "Blacktop roads throughout",
-        "Power substation infrastructure",
-        "Storm water management",
+        "Jadav Lounge",
+        "Gathering & leisure area for residents",
+        "Neighbourhood-ready residential layout",
       ],
+      spotlight: {
+        eyebrow: "Signature amenity",
+        title: "Jadav Lounge",
+        description:
+          "The standout feature of Jadav Park  a dedicated lounge for residents to meet, celebrate, and spend time together. Designed as an everyday social hub within the community, Jadav Lounge brings warmth and connection to plotted living.",
+      },
       brochureLabel: "Download E-Brochure",
       masterPlanLabel: "View Master Plan",
       brochureUrl: "",
