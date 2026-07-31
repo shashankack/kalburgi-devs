@@ -23,23 +23,81 @@ const ABOUT_IMAGE =
   "https://res.cloudinary.com/f7tjcerd/image/upload/v1784369099/DJI_0106_aqr1od.jpg";
 
 const stats = [
-  { value: "25+", label: "Years shaping land across Hubli–Dharwad" },
-  { value: "60+", label: "Residential & commercial projects delivered" },
-  { value: "3,000+", label: "Families and investors who trusted us" },
+  { value: "1995", label: "Year Kalburgi Developers was established" },
+  { value: "30+", label: "Years of trusted development" },
+  { value: "1000s", label: "Customers across Hubballi–Dharwad" },
 ];
 
 const priorities = [
   {
-    title: "Clear titles, clear layouts",
-    copy: "Approvals, plotting, and documentation you can follow    so ownership feels confident from day one.",
+    title: "Trust & transparency",
+    copy: "Every project carries our family name — so accountability, legal clarity, and honest communication come first.",
   },
   {
-    title: "Infrastructure that works",
-    copy: "Roads, drainage, and usable site planning come before the first handover, not after.",
+    title: "Quality that lasts",
+    copy: "We build communities meant to improve quality of life and appreciate in value long after handover.",
   },
   {
-    title: "Homes and investments that last",
-    copy: "From gated communities to commercial landmarks, every layout is built for long-term value.",
+    title: "Customer-first service",
+    copy: "Relationships matter as much as construction. Success is satisfied customers who recommend us to the next generation.",
+  },
+];
+
+const founderQa = [
+  {
+    question:
+      "Can you introduce yourself and tell us a little about your background?",
+    answer:
+      "My name is Arvind Kalburgi, Founder of Kalburgi Developers. I come from a family with a strong entrepreneurial background, and I’ve always believed that real estate is about creating long-term value for people and communities. Over the years, we’ve focused on developing quality residential and commercial projects while earning the trust of thousands of customers across Hubballi-Dharwad.",
+  },
+  {
+    question: "What made you step into the real estate industry?",
+    answer:
+      "I saw real estate as an opportunity to make a lasting impact. A home or a plot is one of the biggest investments a person makes, and I wanted to build projects that people could trust, not just buy.",
+  },
+  {
+    question: "When did you start Kalburgi Developers?",
+    answer:
+      "Kalburgi Developers was established in 1995 with the vision of delivering quality developments backed by transparency, trust, and long-term customer satisfaction.",
+  },
+  {
+    question: "What inspired you to start Kalburgi Developers?",
+    answer:
+      "The inspiration came from the growing need for honest and reliable developers. We wanted to create a company that valued relationships just as much as construction and treated every customer’s investment with responsibility.",
+  },
+  {
+    question: "What was the vision behind creating the brand?",
+    answer:
+      "Our vision has always been to develop communities that improve people’s quality of life while maintaining the highest standards of integrity, quality, and customer service. We don’t just build projects — we build trust.",
+  },
+  {
+    question:
+      "Why did you choose the name “Kalburgi Developers”? Is there a story behind it?",
+    answer:
+      "The name represents our family’s legacy and values. We wanted the company to carry our surname because it reflects accountability. Every project we deliver carries our family’s reputation, so we stand behind every promise we make.",
+  },
+  {
+    question: "What does Kalburgi Developers stand for as a brand?",
+    answer:
+      "Kalburgi Developers stands for trust, transparency, quality, timely delivery, and customer-first service. Our goal is to create developments that people are proud to own and that continue to appreciate in value over time.",
+  },
+  {
+    question:
+      "Who is Kalburgi Developers built for? Who is your ideal customer?",
+    answer:
+      "We build for families, professionals, first-time homebuyers, investors, and anyone looking for secure and well-planned real estate. Whether someone is buying their dream home or making an investment, we aim to provide the right solution.",
+  },
+  {
+    question:
+      "What makes Kalburgi Developers different from other real estate developers?",
+    answer:
+      "Our biggest strength is trust built over decades. Since 1995, we’ve delivered projects with a focus on quality, legal clarity, transparency, and long-term customer relationships. We believe success comes from satisfied customers who recommend us to the next generation.",
+  },
+  {
+    question: "What is one promise Kalburgi Developers makes to every customer?",
+    answer:
+      "“We treat every investment as if it were our own.” Our promise is to deliver quality, maintain complete transparency, and build relationships that last long after the project is completed. That’s the foundation on which Kalburgi Developers has grown for over three decades.",
+    quote: "We treat every investment as if it were our own.",
   },
 ];
 
@@ -50,6 +108,8 @@ const AboutPage = () => {
   const storyRef = useRef(null);
   const statsRef = useRef(null);
   const priorityRefs = useRef([]);
+  const qaSectionRef = useRef(null);
+  const qaItemRefs = useRef([]);
 
   useEffect(() => {
     if (!pageRef.current) return undefined;
@@ -114,6 +174,39 @@ const AboutPage = () => {
           scrollTrigger: {
             trigger: priorityRefs.current[0],
             start: "top 84%",
+            once: true,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        qaSectionRef.current,
+        { autoAlpha: 0, y: 28 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.75,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: qaSectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        },
+      );
+
+      gsap.fromTo(
+        qaItemRefs.current.filter(Boolean),
+        { autoAlpha: 0, y: 20 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: qaSectionRef.current,
+            start: "top 70%",
             once: true,
           },
         },
@@ -183,7 +276,11 @@ const AboutPage = () => {
               Home
             </Link>
             <Typography
-              sx={{ color: "primary.main", fontWeight: 700, fontSize: "0.85rem" }}
+              sx={{
+                color: "primary.main",
+                fontWeight: 700,
+                fontSize: "0.85rem",
+              }}
             >
               About
             </Typography>
@@ -226,7 +323,7 @@ const AboutPage = () => {
           >
             Founder-led land development,{" "}
             <Box component="span" sx={{ color: "primary.main" }}>
-              rooted in Hubli–Dharwad
+              rooted in Hubballi–Dharwad
             </Box>
             .
           </Typography>
@@ -240,9 +337,9 @@ const AboutPage = () => {
               lineHeight: 1.68,
             }}
           >
-            For over twenty-five years, Kalburgi Developers has turned land into
-            places people live, invest in, and grow with    from plotted
-            communities to commercial landmarks.
+            Since 1995, Kalburgi Developers has built quality residential and
+            commercial projects on a foundation of transparency, trust, and
+            long-term customer satisfaction.
           </Typography>
         </Box>
 
@@ -269,7 +366,7 @@ const AboutPage = () => {
               position: "absolute",
               left: { xs: 18, md: 36 },
               bottom: { xs: 18, md: 36 },
-              maxWidth: { xs: "90%", md: 420 },
+              maxWidth: { xs: "90%", md: 440 },
               color: "#fffaf2",
             }}
           >
@@ -282,7 +379,7 @@ const AboutPage = () => {
                 color: "#d8c39c",
               }}
             >
-              On the ground
+              Our promise
             </Typography>
             <Typography
               sx={{
@@ -293,8 +390,7 @@ const AboutPage = () => {
                 letterSpacing: "-0.02em",
               }}
             >
-              Layouts planned for access, livability, and lasting ownership   
-              not just plot sales.
+              “We treat every investment as if it were our own.”
             </Typography>
           </Stack>
         </Box>
@@ -324,10 +420,10 @@ const AboutPage = () => {
                   fontSize: { xs: "0.98rem", md: "1.05rem" },
                 }}
               >
-                Founder Arvind Kalburgi brings deep experience across
-                construction, land banking, and land development. That hands-on
-                foundation still guides every Kalburgi project    from first
-                survey stake to final certification.
+                Founder Arvind Kalburgi comes from a family with a strong
+                entrepreneurial background. He has always believed that real
+                estate is about creating long-term value for people and
+                communities — not just transactions.
               </Typography>
               <Typography
                 sx={{
@@ -336,10 +432,9 @@ const AboutPage = () => {
                   fontSize: { xs: "0.98rem", md: "1.05rem" },
                 }}
               >
-                Today the focus is premium plotted communities and commercial
-                destinations across Hubli–Dharwad: clear legal pathways,
-                practical infrastructure, and layouts families and investors can
-                trust for the long run.
+                Established in 1995, Kalburgi Developers was built for families,
+                professionals, first-time buyers, and investors seeking secure,
+                well-planned real estate across Hubballi–Dharwad.
               </Typography>
               <Typography
                 sx={{
@@ -348,10 +443,9 @@ const AboutPage = () => {
                   fontSize: { xs: "0.98rem", md: "1.05rem" },
                 }}
               >
-                Every project is planned with practical execution in mind:
-                access roads, site usability, layout clarity, and long-term
-                livability are all considered before the first plot is handed
-                over.
+                We don’t just build projects — we build trust. Every development
+                carries our family name, so we stand behind every promise we
+                make.
               </Typography>
             </Stack>
           </Grid>
@@ -430,7 +524,7 @@ const AboutPage = () => {
               letterSpacing: 1.4,
             }}
           >
-            What we prioritize
+            What we stand for
           </Typography>
           <Grid container spacing={{ xs: 2.5, md: 4 }} sx={{ mt: 0.5 }}>
             {priorities.map((item, index) => (
@@ -482,6 +576,145 @@ const AboutPage = () => {
               </Grid>
             ))}
           </Grid>
+        </Box>
+
+        <Box ref={qaSectionRef} sx={{ mt: { xs: 6, md: 10 } }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={1.5}
+            sx={{ color: "primary.main" }}
+          >
+            <Typography
+              variant="overline"
+              sx={{ fontWeight: 800, letterSpacing: 1.6 }}
+            >
+              In conversation
+            </Typography>
+            <Box
+              sx={{
+                width: { xs: 42, md: 80 },
+                height: 1,
+                bgcolor: "rgba(31,79,63,0.38)",
+              }}
+            />
+          </Stack>
+
+          <Typography
+            sx={{
+              mt: 1.5,
+              maxWidth: "18ch",
+              fontFamily: '"Manrope", sans-serif',
+              fontWeight: 700,
+              fontSize: {
+                xs: "1.85rem",
+                sm: "2.4rem",
+                md: "clamp(2.5rem, 3.8vw, 3.4rem)",
+              },
+              lineHeight: 1.05,
+              letterSpacing: "-0.03em",
+              color: "#143228",
+            }}
+          >
+            With Arvind Kalburgi, Founder
+          </Typography>
+          <Typography
+            sx={{
+              mt: 1.5,
+              maxWidth: "52ch",
+              color: "text.secondary",
+              lineHeight: 1.7,
+            }}
+          >
+            A closer look at the values, vision, and promise behind Kalburgi
+            Developers — from a family legacy to communities built for the long
+            run.
+          </Typography>
+
+          <Stack spacing={{ xs: 3.5, md: 4.5 }} sx={{ mt: { xs: 4, md: 5.5 } }}>
+            {founderQa.map((item, index) => (
+              <Box
+                key={item.question}
+                ref={(el) => {
+                  qaItemRefs.current[index] = el;
+                }}
+                sx={{
+                  pt: { xs: 2.5, md: 3 },
+                  borderTop: "1px solid rgba(31,79,63,0.16)",
+                }}
+              >
+                <Stack
+                  direction="row"
+                  spacing={1.5}
+                  alignItems="flex-start"
+                  sx={{ mb: 1.4 }}
+                >
+                  <Typography
+                    sx={{
+                      flex: "0 0 auto",
+                      fontFamily: '"Manrope", sans-serif',
+                      fontWeight: 800,
+                      fontSize: "0.78rem",
+                      letterSpacing: 1.4,
+                      color: "#b89a6a",
+                      pt: 0.35,
+                    }}
+                  >
+                    {String(index + 1).padStart(2, "0")}
+                  </Typography>
+                  <Typography
+                    component="h3"
+                    sx={{
+                      fontFamily: '"Manrope", sans-serif',
+                      fontWeight: 700,
+                      fontSize: { xs: "1.05rem", md: "1.2rem" },
+                      lineHeight: 1.35,
+                      letterSpacing: "-0.015em",
+                      color: "#143228",
+                    }}
+                  >
+                    {item.question}
+                  </Typography>
+                </Stack>
+
+                {item.quote ? (
+                  <Box
+                    sx={{
+                      ml: { xs: 0, sm: 4.2 },
+                      mb: 1.5,
+                      pl: 2,
+                      borderLeft: "3px solid #d8c39c",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        fontFamily: '"Manrope", sans-serif',
+                        fontWeight: 700,
+                        fontSize: { xs: "1.15rem", md: "1.35rem" },
+                        lineHeight: 1.35,
+                        letterSpacing: "-0.02em",
+                        color: "primary.main",
+                      }}
+                    >
+                      “{item.quote}”
+                    </Typography>
+                  </Box>
+                ) : null}
+
+                <Typography
+                  sx={{
+                    ml: { xs: 0, sm: 4.2 },
+                    color: "text.secondary",
+                    lineHeight: 1.8,
+                    fontSize: { xs: "0.96rem", md: "1.02rem" },
+                    maxWidth: "68ch",
+                  }}
+                >
+                  {item.answer}
+                </Typography>
+              </Box>
+            ))}
+          </Stack>
         </Box>
 
         <Stack

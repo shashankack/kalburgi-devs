@@ -63,13 +63,32 @@ const App = () => {
     gsap.ticker.add(updateScroll);
     gsap.ticker.lagSmoothing(0);
 
+    // Keep trigger positions accurate as media/layout settle.
+    const onLoadRefresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoadRefresh);
+    const settleRefresh = window.setTimeout(() => ScrollTrigger.refresh(), 600);
+
     return () => {
+      window.removeEventListener("load", onLoadRefresh);
+      window.clearTimeout(settleRefresh);
       lenis.off("scroll", ScrollTrigger.update);
       gsap.ticker.remove(updateScroll);
       lenis.destroy();
       lenisRef.current = null;
     };
   }, []);
+
+  // Route/content swaps change document height — refresh all triggers.
+  useEffect(() => {
+    const id = window.requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+    const delayed = window.setTimeout(() => ScrollTrigger.refresh(), 350);
+    return () => {
+      window.cancelAnimationFrame(id);
+      window.clearTimeout(delayed);
+    };
+  }, [location.pathname, showIntro]);
 
   useEffect(() => {
     if (showIntro) return;
@@ -86,7 +105,7 @@ const App = () => {
 
           if (lenisRef.current) {
             lenisRef.current.scrollTo(target, {
-              offset: location.hash === "" ? 0 : -80,
+              offset: location.hash === "#top" ? 0 : -80,
               duration: 1.15,
             });
           } else {

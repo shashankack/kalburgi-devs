@@ -29,6 +29,7 @@ import PlayCircleOutlineRoundedIcon from "@mui/icons-material/PlayCircleOutlineR
 
 import { projectGridContent } from "../locales/en";
 import NotFound from "./NotFound";
+import ProjectMap from "../components/ProjectMap";
 import { optimizeMediaUrl } from "../utils/media";
 
 const { projects, labels } = projectGridContent;
@@ -659,7 +660,7 @@ const ProjectDetail = () => {
                     {[
                       project.reference
                         ? {
-                            label: "Project reference",
+                            label: "Survey number",
                             value: project.reference,
                           }
                         : null,
@@ -1079,6 +1080,15 @@ const ProjectDetail = () => {
               </Box>
             </Grid>
           </Grid>
+
+          <ProjectMap
+            mapUrl={project.mapUrl}
+            mapEmbedUrl={project.mapEmbedUrl}
+            title={project.title}
+            location={project.location}
+            eyebrow={labels.locationMap}
+            openLabel={labels.openInMaps}
+          />
 
           <Box
             data-reveal

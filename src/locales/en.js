@@ -26,6 +26,8 @@ export const projectGridContent = {
     available: "available",
     subProjects: "Sub projects",
     subProjectGallery: "Extension gallery",
+    locationMap: "Location",
+    openInMaps: "Open in Google Maps",
   },
   projects: [
     {
@@ -33,7 +35,10 @@ export const projectGridContent = {
       title: "AVK Gardenia",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
-      reference: "67/1",
+      mapUrl: "https://maps.app.goo.gl/CzCFCPLEow6oFRYB7?g_st=iw",
+      mapEmbedUrl:
+        "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3846.854513647949!2d75.20959167512163!3d15.384363585200253!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTXCsDIzJzAzLjciTiA3NcKwMTInNDMuOCJF!5e0!3m2!1sen!2sin!4v1785217456204!5m2!1sen!2sin",
+      reference: "660",
       type: "Premium Gated Community",
       status: "Upcoming",
       units: "Details on request",
@@ -66,11 +71,14 @@ export const projectGridContent = {
       },
     },
     {
-      id: "avk-nature-farm",
-      title: "AVK Nature Farm",
+      id: "avk-nature-farms",
+      title: "AVK Nature Farms",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
-      reference: "205",
+      mapUrl: "https://maps.app.goo.gl/P8JKLC5CMFfvRnDb8?g_st=iw",
+      mapEmbedUrl:
+        "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3846.4749200171022!2d75.16997547512209!3d15.404897885182475!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTXCsDI0JzE3LjYiTiA3NcKwMTAnMjEuMiJF!5e0!3m2!1sen!2sin!4v1785217322011!5m2!1sen!2sin",
+      reference: "67/1",
       type: "Nature Farm Development",
       status: "Ongoing",
       units: "Details on request",
@@ -108,6 +116,10 @@ export const projectGridContent = {
       title: "Galaxy Mall",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=Galaxy+Mall+Hubli+Dharwad",
+      mapEmbedUrl:
+        "https://maps.google.com/maps?q=Galaxy+Mall+Hubli+Dharwad&z=15&output=embed",
       reference: "597, 618–620",
       type: "Shopping Mall",
       status: "Completed",
@@ -152,6 +164,10 @@ export const projectGridContent = {
       title: "Padmavathi Estates",
       region: "Keshwapur, Hubli",
       location: "Keshwapur, Hubli, Karnataka",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=Padmavathi+Estates+Keshwapur+Hubli",
+      mapEmbedUrl:
+        "https://maps.google.com/maps?q=Padmavathi+Estates+Keshwapur+Hubli&z=15&output=embed",
       reference: "024 (020–058)",
       type: "Residential Layout",
       status: "Completed",
@@ -191,7 +207,11 @@ export const projectGridContent = {
       title: "Radhakrishna Nagar",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
-      reference: "187–198",
+      mapUrl: "https://maps.app.goo.gl/o1HyjDmdu4Jk4fNy8?g_st=iw",
+
+      mapEmbedUrl:
+        "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3846.622695331772!2d75.19315417512195!3d15.396907085189314!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTXCsDIzJzQ4LjkiTiA3NcKwMTEnNDQuNiJF!5e0!3m2!1sen!2sin!4v1785217241963!5m2!1sen!2sin",
+      reference: "946/1, 947, 951",
       type: "Residential Development",
       status: "Ongoing",
       units: "Details on request",
@@ -209,7 +229,7 @@ export const projectGridContent = {
       brochureLabel: "Download E-Brochure",
       masterPlanLabel: "View Master Plan",
       brochureUrl: "",
-      masterPlanUrl: "",
+      masterPlanUrl: "/documents/master-plan-radhakrishna-nagar.pdf",
       thumbnail:
         "https://res.cloudinary.com/f7tjcerd/image/upload/v1784370983/DJI_0193_slny0b.jpg",
       gallery: {
@@ -227,6 +247,10 @@ export const projectGridContent = {
       title: "Sundar Town",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=Sundar+Town+Hubli+Dharwad",
+      mapEmbedUrl:
+        "https://maps.google.com/maps?q=Sundar+Town+Hubli+Dharwad&z=15&output=embed",
       reference: "233–259",
       type: "Residential Development",
       status: "Completed",
@@ -296,7 +320,10 @@ export const projectGridContent = {
       title: "AVK Madhuban",
       region: "Hubli, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
-      reference: "205",
+      mapUrl: "https://maps.app.goo.gl/7rSArPqP7YGSyJiQ8?g_st=iw",
+      mapEmbedUrl:
+        "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3846.7730642020333!2d75.14526867512177!3d15.388771885196439!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTXCsDIzJzE5LjYiTiA3NcKwMDgnNTIuMiJF!5e0!3m2!1sen!2sin!4v1785217398783!5m2!1sen!2sin",
+      reference: "11/3, 12/1",
       type: "Residential Development",
       status: "Ongoing",
       units: "Details on request",
@@ -324,7 +351,10 @@ export const projectGridContent = {
       title: "Saini Gold Fields",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
-      reference: "205",
+      mapUrl: "https://maps.app.goo.gl/RfauTZuvXskhL5W9A?g_st=iw",
+      mapEmbedUrl:
+        "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3846.188871542746!2d75.20456327512245!3d15.420354185169002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTXCsDI1JzEzLjMiTiA3NcKwMTInMjUuNyJF!5e0!3m2!1sen!2sin!4v1785216925867!5m2!1sen!2sin",
+      reference: "917",
       type: "Gold Fields Development",
       status: "Upcoming",
       units: "Details on request",
@@ -342,7 +372,7 @@ export const projectGridContent = {
       brochureLabel: "Download E-Brochure",
       masterPlanLabel: "View Master Plan",
       brochureUrl: "",
-      masterPlanUrl: "",
+      masterPlanUrl: "/documents/master-plan-saini-gold-fields.pdf",
       thumbnail:
         "https://res.cloudinary.com/f7tjcerd/image/upload/v1784635999/DJI_0157_1_xnnf1t.png",
       gallery: {
@@ -356,6 +386,10 @@ export const projectGridContent = {
       title: "Jadav Park",
       region: "Hubli-Dharwad, Karnataka",
       location: "Hubli-Dharwad, Karnataka",
+      mapUrl:
+        "https://www.google.com/maps/search/?api=1&query=Jadav+Park+Hubli+Dharwad",
+      mapEmbedUrl:
+        "https://maps.google.com/maps?q=Jadav+Park+Hubli+Dharwad&z=15&output=embed",
       reference: "Details on request",
       type: "Residential Development",
       status: "Completed",
