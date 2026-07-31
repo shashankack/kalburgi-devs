@@ -78,7 +78,7 @@ const App = () => {
     };
   }, []);
 
-  // Route/content swaps change document height — refresh all triggers.
+  // Route/content swaps change document height   refresh all triggers.
   useEffect(() => {
     const id = window.requestAnimationFrame(() => {
       ScrollTrigger.refresh();

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Box, Button, Grid, Stack, Typography } from "@mui/material";
+import { Box, Button, Grid, Stack, Typography, Link } from "@mui/material";
 import { useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -118,7 +118,9 @@ const Footer = () => {
             >
               AVK Brand Subsidiary
             </Typography>
-            <Typography sx={{ color: "rgba(244,236,222,0.82)", lineHeight: 1.8 }}>
+            <Typography
+              sx={{ color: "rgba(244,236,222,0.82)", lineHeight: 1.8 }}
+            >
               We currently focus on residential plotted developments in and
               around Hubli, delivering trusted layouts with long-term
               appreciation potential.
@@ -242,22 +244,61 @@ const Footer = () => {
         </Grid>
       </Grid>
 
-      <Typography
-        variant="body2"
+      <Stack
         ref={bottomRef}
+        direction={{ xs: "column", sm: "row" }}
+        spacing={{ xs: 1, sm: 2 }}
+        justifyContent="space-between"
+        alignItems={{ xs: "center", sm: "center" }}
         sx={{
           position: "relative",
           zIndex: 1,
           mt: 5,
           pt: 2,
           borderTop: "1px solid rgba(244,236,222,0.18)",
-          textAlign: "center",
-          color: "rgba(244,236,222,0.7)",
+          maxWidth: 1200,
+          mx: "auto",
         }}
       >
-        Copyright {new Date().getFullYear()} KALBURGI DEVELOPERS (AVK Brand).
-        All rights reserved.
-      </Typography>
+        <Typography
+          variant="body2"
+          sx={{
+            color: "rgba(244,236,222,0.7)",
+            textAlign: { xs: "center", sm: "left" },
+          }}
+        >
+          © {new Date().getFullYear()} Kalburgi Developers (AVK Brand). All
+          rights reserved.
+        </Typography>
+        <Typography
+          variant="body2"
+          sx={{
+            color: "rgba(244,236,222,0.55)",
+            textAlign: { xs: "center", sm: "right" },
+            letterSpacing: 0.2,
+            "& strong": {
+              fontWeight: 700,
+              color: "rgba(244,236,222,0.82)",
+            },
+          }}
+        >
+          Designed & developed by{" "}
+          <Link
+            href="https://baw.studio"
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{
+              color: "rgba(244,236,222,0.82)",
+              textDecoration: "none",
+              "&:hover": {
+                color: "#d8c39c",
+              },
+            }}
+          >
+            BAW Studios
+          </Link>
+        </Typography>
+      </Stack>
     </Box>
   );
 };

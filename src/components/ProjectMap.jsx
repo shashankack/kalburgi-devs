@@ -58,7 +58,7 @@ const ProjectMap = ({
             }}
           >
             {location
-              ? `Find ${title} on the map — ${location}.`
+              ? `Find ${title} on the map   ${location}.`
               : `Find ${title} on the map.`}
           </Typography>
         </Box>
