@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link as RouterLink } from "react-router-dom";
 import {
   AppBar,
   Box,
@@ -13,16 +14,18 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
 
 const LEFT_LINKS = [
-  { name: "About", href: "/about" },
-  { name: "Portfolio", href: "/#portfolio" },
+  { name: "About", href: "/about", to: "/about" },
+  { name: "Projects", href: "/#portfolio" },
 ];
 
-const RIGHT_LINKS = [
-  { name: "Projects", href: "/#project-showcase" },
-  { name: "Contact", href: "/#contact" },
-];
+const RIGHT_LINKS = [{ name: "Contact", href: "/#contact" }];
 
 const ALL_LINKS = [...LEFT_LINKS, ...RIGHT_LINKS];
+
+const linkProps = (link) =>
+  link.to
+    ? { component: RouterLink, to: link.to }
+    : { component: "a", href: link.href };
 
 const linkSx = {
   position: "relative",
@@ -97,8 +100,7 @@ const Navbar = () => {
             {LEFT_LINKS.map((link) => (
               <Button
                 key={link.name}
-                component="a"
-                href={link.href}
+                {...linkProps(link)}
                 disableRipple
                 sx={linkSx}
               >
@@ -109,9 +111,9 @@ const Navbar = () => {
 
           {/* Centered logo */}
           <Box
-            component="a"
-            href="/"
-            aria-label="Kalburgi Developers"
+            component={RouterLink}
+            to="/"
+            aria-label="Kalburgi Developers home"
             sx={{
               position: "absolute",
               left: "50%",
@@ -148,8 +150,7 @@ const Navbar = () => {
             {RIGHT_LINKS.map((link) => (
               <Button
                 key={link.name}
-                component="a"
-                href={link.href}
+                {...linkProps(link)}
                 disableRipple
                 sx={linkSx}
               >
@@ -233,8 +234,7 @@ const Navbar = () => {
             {ALL_LINKS.map((link) => (
               <Typography
                 key={link.name}
-                component="a"
-                href={link.href}
+                {...linkProps(link)}
                 onClick={closeMobile}
                 sx={{
                   py: 1.5,

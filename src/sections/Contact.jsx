@@ -1,7 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
+  Alert,
   Box,
   Button,
+  CircularProgress,
   Container,
   Grid,
   MenuItem,
@@ -16,6 +18,7 @@ import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projectGridContent } from "../locales/en";
+import { submitContactLead } from "../utils/contactForm";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -37,79 +40,124 @@ const contactDetails = [
   },
 ];
 
+const initialForm = {
+  name: "",
+  phone: "",
+  email: "",
+  project: "",
+  message: "",
+};
+
 const Contact = () => {
   const sectionRef = useRef(null);
   const introRef = useRef(null);
   const formRef = useRef(null);
   const detailRefs = useRef([]);
 
+  const [form, setForm] = useState(initialForm);
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [errorMessage, setErrorMessage] = useState("");
+
   useEffect(() => {
     if (!sectionRef.current) return undefined;
 
     const matchMedia = gsap.matchMedia();
 
-    matchMedia.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
-        gsap.fromTo(
-          introRef.current,
-          { autoAlpha: 0, y: 34 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top 74%",
-              once: true,
-            },
+    matchMedia.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        introRef.current,
+        { autoAlpha: 0, y: 34 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 74%",
+            once: true,
           },
-        );
+        },
+      );
 
-        gsap.fromTo(
-          detailRefs.current.filter(Boolean),
-          { autoAlpha: 0, y: 20 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            duration: 0.55,
-            stagger: 0.09,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: introRef.current,
-              start: "top 72%",
-              once: true,
-            },
+      gsap.fromTo(
+        detailRefs.current.filter(Boolean),
+        { autoAlpha: 0, y: 20 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: introRef.current,
+            start: "top 72%",
+            once: true,
           },
-        );
+        },
+      );
 
-        gsap.fromTo(
-          formRef.current,
-          { autoAlpha: 0, y: 38, scale: 0.985 },
-          {
-            autoAlpha: 1,
-            y: 0,
-            scale: 1,
-            duration: 0.85,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: formRef.current,
-              start: "top 82%",
-              once: true,
-            },
+      gsap.fromTo(
+        formRef.current,
+        { autoAlpha: 0, y: 38, scale: 0.985 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.85,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: formRef.current,
+            start: "top 82%",
+            once: true,
           },
-        );
-      },
-      sectionRef,
-    );
+        },
+      );
+    });
 
     return () => matchMedia.revert();
   }, []);
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (status === "error" || status === "success") {
+      setStatus("idle");
+      setErrorMessage("");
+    }
   };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (status === "submitting") return;
+
+    setStatus("submitting");
+    setErrorMessage("");
+
+    const selectedProject = projectGridContent.projects.find(
+      (project) => project.id === form.project,
+    );
+
+    try {
+      await submitContactLead({
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        email: form.email.trim(),
+        project: selectedProject?.title || form.project || "Not sure yet",
+        message: form.message.trim(),
+      });
+
+      setStatus("success");
+      setForm(initialForm);
+    } catch (error) {
+      setStatus("error");
+      setErrorMessage(
+        error?.message || "Something went wrong. Please try again.",
+      );
+    }
+  };
+
+  const isSubmitting = status === "submitting";
 
   return (
     <Box
@@ -306,6 +354,19 @@ const Contact = () => {
                   Share a few details and we’ll get back to you shortly.
                 </Typography>
 
+                {status === "success" && (
+                  <Alert severity="success" sx={{ mb: 2 }}>
+                    Thank you  your enquiry has been received. We’ll call you
+                    back shortly.
+                  </Alert>
+                )}
+
+                {status === "error" && (
+                  <Alert severity="error" sx={{ mb: 2 }}>
+                    {errorMessage}
+                  </Alert>
+                )}
+
                 <Grid container spacing={1.6}>
                   <Grid size={{ xs: 12, sm: 6 }}>
                     <TextField
@@ -314,6 +375,9 @@ const Contact = () => {
                       name="name"
                       label="Your name"
                       autoComplete="name"
+                      value={form.name}
+                      onChange={handleChange}
+                      disabled={isSubmitting}
                     />
                   </Grid>
                   <Grid size={{ xs: 12, sm: 6 }}>
@@ -324,6 +388,9 @@ const Contact = () => {
                       label="Phone number"
                       type="tel"
                       autoComplete="tel"
+                      value={form.phone}
+                      onChange={handleChange}
+                      disabled={isSubmitting}
                     />
                   </Grid>
                   <Grid size={{ xs: 12 }}>
@@ -333,6 +400,9 @@ const Contact = () => {
                       label="Email address"
                       type="email"
                       autoComplete="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      disabled={isSubmitting}
                     />
                   </Grid>
                   <Grid size={{ xs: 12 }}>
@@ -341,7 +411,9 @@ const Contact = () => {
                       fullWidth
                       name="project"
                       label="Project of interest"
-                      defaultValue=""
+                      value={form.project}
+                      onChange={handleChange}
+                      disabled={isSubmitting}
                     >
                       <MenuItem value="">Not sure yet</MenuItem>
                       {projectGridContent.projects.map((project) => (
@@ -358,6 +430,9 @@ const Contact = () => {
                       minRows={3}
                       name="message"
                       label="How can we help?"
+                      value={form.message}
+                      onChange={handleChange}
+                      disabled={isSubmitting}
                     />
                   </Grid>
                 </Grid>
@@ -366,7 +441,14 @@ const Contact = () => {
                   type="submit"
                   fullWidth
                   variant="contained"
-                  endIcon={<ArrowOutwardRoundedIcon />}
+                  disabled={isSubmitting}
+                  endIcon={
+                    isSubmitting ? (
+                      <CircularProgress size={18} color="inherit" />
+                    ) : (
+                      <ArrowOutwardRoundedIcon />
+                    )
+                  }
                   sx={{
                     mt: 2,
                     py: 1.25,
@@ -378,7 +460,7 @@ const Contact = () => {
                     "&:hover": { bgcolor: "#173a2f", boxShadow: "none" },
                   }}
                 >
-                  Request a callback
+                  {isSubmitting ? "Sending…" : "Request a callback"}
                 </Button>
               </Box>
             </Grid>

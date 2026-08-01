@@ -146,8 +146,7 @@ const Footer = () => {
             >
               {[
                 { label: "About", href: "/about" },
-                { label: "Portfolio", href: "/#portfolio" },
-                { label: "Projects", href: "/#project-showcase" },
+                { label: "Projects", href: "/#portfolio" },
                 { label: "Contact", href: "/#contact" },
               ].map((item) => (
                 <Typography
